@@ -1,0 +1,16 @@
+{
+  "admissionEnquiries": [
+    { "id": "ae-001", "name": "Samiha Rahman", "guardianName": "Mahbub Rahman", "phone": "01712345678", "email": "mahbub@example.com", "classApplied": "class-6", "message": "We would like to know the admission schedule for Class 6.", "status": "NEW", "createdAt": "2026-11-11T09:30:00.000Z" },
+    { "id": "ae-002", "name": "Arif Hossain", "guardianName": "Jamal Hossain", "phone": "01812345678", "email": "", "classApplied": "class-1", "message": "Is there any age limit for Class 1?", "status": "NEW", "createdAt": "2026-11-10T14:05:00.000Z" },
+    { "id": "ae-003", "name": "Nusrat Jahan", "guardianName": "Kamrul Hasan", "phone": "01912345678", "email": "kamrul@example.com", "classApplied": "class-9", "message": "Transfer admission for Class 9 – what documents are needed?", "status": "REVIEWED", "createdAt": "2026-11-07T11:20:00.000Z" },
+    { "id": "ae-004", "name": "Tahmid Islam", "guardianName": "Rafiqul Islam", "phone": "01612345678", "email": "", "classApplied": "class-4", "message": "Please share the fee structure.", "status": "REVIEWED", "createdAt": "2026-11-02T16:45:00.000Z" },
+    { "id": "ae-005", "name": "Mim Akter", "guardianName": "Shafiq Ahmed", "phone": "01512345678", "email": "shafiq@example.com", "classApplied": "class-2", "message": "Application received and answered by phone.", "status": "CLOSED", "createdAt": "2026-10-22T10:00:00.000Z" },
+    { "id": "ae-006", "name": "Rayan Khan", "guardianName": "Imran Khan", "phone": "01312345678", "email": "", "classApplied": "class-7", "message": "Duplicate of an earlier enquiry.", "status": "CLOSED", "createdAt": "2026-10-15T08:10:00.000Z" }
+  ],
+  "contactMessages": [
+    { "id": "cm-001", "name": "Parveen Sultana", "email": "parveen@example.com", "phone": "01712000111", "subject": "Visit request", "message": "I would like to visit the school next week.", "status": "NEW", "createdAt": "2026-11-11T12:00:00.000Z" },
+    { "id": "cm-002", "name": "Anwar Hossain", "email": "anwar@example.com", "phone": "", "subject": "Result document", "message": "The Class 8 result PDF will not open on my phone.", "status": "NEW", "createdAt": "2026-11-09T18:30:00.000Z" },
+    { "id": "cm-003", "name": "Lipi Akter", "email": "lipi@example.com", "phone": "01812000222", "subject": "Certificate copy", "message": "How can I request a certificate copy?", "status": "REVIEWED", "createdAt": "2026-11-01T09:15:00.000Z" },
+    { "id": "cm-004", "name": "Habib Rahman", "email": "habib@example.com", "phone": "", "subject": "Thank you", "message": "Thank you for the helpful website.", "status": "CLOSED", "createdAt": "2026-10-20T07:50:00.000Z" }
+  ]
+}

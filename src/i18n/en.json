@@ -1,0 +1,211 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "history": "About the school",
+    "missionVision": "Mission & vision",
+    "headteacher": "Headteacher’s message",
+    "teachers": "Teachers & staff",
+    "academics": "Academics",
+    "academicInfo": "Primary & secondary",
+    "results": "Results",
+    "downloads": "Downloads",
+    "notices": "Notice board",
+    "newsEvents": "News & events",
+    "gallery": "Gallery",
+    "contact": "Contact",
+    "admission": "Admission",
+    "language": "Language",
+    "skip": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "common": {
+    "all": "All",
+    "search": "Search",
+    "clear": "Clear filters",
+    "download": "Download",
+    "viewAll": "View all",
+    "readMore": "Read more",
+    "back": "Go back",
+    "close": "Close",
+    "previous": "Previous slide",
+    "next": "Next slide",
+    "select": "Select…",
+    "sending": "Sending…",
+    "sendAnother": "Send another"
+  },
+  "state": {
+    "loading": "Loading…",
+    "emptyTitle": "Nothing here yet",
+    "errorTitle": "We couldn’t load this",
+    "errorText": "Check your connection and try again.",
+    "retry": "Try again",
+    "noMatches": "No results match your filters.",
+    "submitError": "Your message could not be sent. Please try again."
+  },
+  "validation": {
+    "required": "This field is required.",
+    "email": "Enter a valid email address.",
+    "phone": "Enter a valid mobile number, for example 01712345678.",
+    "minLen": "This is too short.",
+    "maxLen": "This is too long.",
+    "bothLanguages": "Add this in both English and Bangla before publishing."
+  },
+  "footer": {
+    "about": "A school for Classes 1–10, teaching in Bangla and English.",
+    "quickLinks": "Quick links",
+    "resources": "Resources",
+    "contact": "Contact",
+    "copyright": "© {year} {name}. All rights reserved.",
+    "adminLogin": "Staff sign in"
+  },
+  "home": {
+    "metaDescription": "Notices, results, admission and news from Shahabuddin Memorial School, Classes 1–10.",
+    "heroLabel": "School highlights",
+    "latest": "Latest",
+    "quickAccess": "Quick access",
+    "upcoming": "Upcoming events",
+    "noUpcoming": "No upcoming events are scheduled.",
+    "learnMore": "Learn more about us",
+    "visit": "Visit us",
+    "statClasses": "Classes",
+    "statSections": "Sections",
+    "statTeachers": "Teachers & staff",
+    "slide1Title": "Learning with character",
+    "slide1Text": "Classes 1 to 10, taught in a safe and caring school.",
+    "slide1Cta": "About our school",
+    "slide2Title": "Admission enquiries are open",
+    "slide2Text": "Tell us which class you are interested in and the office will contact you.",
+    "slide2Cta": "Send an enquiry",
+    "slide3Title": "Stay up to date",
+    "slide3Text": "Exam routines, holidays and announcements are posted on the notice board.",
+    "slide3Cta": "See notices",
+    "quick": {
+      "notices": "Notices",
+      "noticesHint": "Latest announcements",
+      "results": "Results",
+      "resultsHint": "Download result PDFs",
+      "admission": "Admission",
+      "admissionHint": "Send an enquiry",
+      "downloads": "Downloads",
+      "downloadsHint": "Syllabus and routines"
+    }
+  },
+  "about": {
+    "metaDescription": "The history and background of Shahabuddin Memorial School.",
+    "mvDescription": "The mission and vision of Shahabuddin Memorial School.",
+    "messageDescription": "A message from the Headteacher of Shahabuddin Memorial School."
+  },
+  "academics": {
+    "metaDescription": "Primary and secondary classes and subjects at Shahabuddin Memorial School.",
+    "classes": "Classes",
+    "subjects": "Subjects",
+    "syllabus": "Syllabus downloads"
+  },
+  "teachers": {
+    "metaDescription": "Teachers and staff of Shahabuddin Memorial School.",
+    "teachers": "Teachers",
+    "staff": "Staff",
+    "searchPlaceholder": "Search by name or designation"
+  },
+  "notices": {
+    "title": "Notice board",
+    "metaDescription": "Official notices from Shahabuddin Memorial School.",
+    "searchPlaceholder": "Search notices",
+    "category": "Category",
+    "date": "Date",
+    "noticeTitle": "Notice",
+    "attachment": "Attachment",
+    "hasAttachment": "Attachment",
+    "new": "New",
+    "detail": "Notice",
+    "emptyTitle": "No notices have been published yet"
+  },
+  "news": {
+    "title": "News & events",
+    "metaDescription": "News and upcoming events at Shahabuddin Memorial School.",
+    "news": "News",
+    "event": "Event"
+  },
+  "gallery": {
+    "title": "Photo gallery",
+    "metaDescription": "Photo albums from Shahabuddin Memorial School.",
+    "categories": "Album categories",
+    "photos": "{count} photos",
+    "cat": {
+      "sports": "Sports",
+      "academic": "Academic",
+      "cultural": "Cultural",
+      "campus": "Campus"
+    }
+  },
+  "admission": {
+    "title": "Admission",
+    "metaDescription": "Admission information and enquiry form for Shahabuddin Memorial School.",
+    "howItWorks": "How it works",
+    "step1Title": "Send an enquiry",
+    "step1Text": "Fill in the form with your child’s details.",
+    "step2Title": "The office contacts you",
+    "step2Text": "We call you with the next steps and available dates.",
+    "step3Title": "Complete admission",
+    "step3Text": "Visit the school office with the documents you are asked for.",
+    "formTitle": "Admission enquiry",
+    "name": "Student’s name",
+    "guardianName": "Guardian’s name",
+    "phone": "Mobile number",
+    "phoneHint": "For example 01712345678",
+    "email": "Email (optional)",
+    "classApplied": "Class applying for",
+    "message": "Message (optional)",
+    "submit": "Send enquiry",
+    "successTitle": "Enquiry sent",
+    "successText": "Thank you. The school office will contact you soon."
+  },
+  "results": {
+    "title": "Examination results",
+    "metaDescription": "Download examination result documents by year, examination and class.",
+    "lead": "Result documents are published as PDF files.",
+    "year": "Academic year",
+    "exam": "Examination",
+    "class": "Class",
+    "emptyTitle": "No results have been published yet",
+    "exams": {
+      "half-yearly": "Half yearly",
+      "annual": "Annual",
+      "model-test": "Model test"
+    }
+  },
+  "downloads": {
+    "title": "Downloads",
+    "metaDescription": "Syllabus, routines and other academic documents.",
+    "emptyTitle": "No documents have been published yet",
+    "cat": {
+      "syllabus": "Syllabus",
+      "routine": "Routine",
+      "calendar": "Calendar",
+      "form": "Forms",
+      "other": "Other"
+    }
+  },
+  "contact": {
+    "title": "Contact us",
+    "metaDescription": "Address, phone, email and contact form for Shahabuddin Memorial School.",
+    "formTitle": "Send us a message",
+    "name": "Your name",
+    "email": "Email",
+    "phone": "Phone (optional)",
+    "subject": "Subject",
+    "message": "Message",
+    "submit": "Send message",
+    "successTitle": "Message sent",
+    "successText": "Thank you. We will reply as soon as we can.",
+    "mapTitle": "School location map",
+    "mapPlaceholder": "The map will appear here once the school adds a map link."
+  },
+  "notFound": {
+    "title": "We can’t find that page",
+    "text": "The page may have moved, or it is not published.",
+    "home": "Go to the home page"
+  }
+}

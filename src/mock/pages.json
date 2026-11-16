@@ -1,0 +1,65 @@
+[
+  {
+    "id": "history",
+    "slug": "history",
+    "title": { "en": "About the School", "bn": "বিদ্যালয় পরিচিতি" },
+    "body": {
+      "en": "Shahabuddin Memorial School is a school for Classes 1–10, committed to quality education in a safe and caring environment.\n\nOur history section will describe how the school began, how it grew and the people who shaped it. This is placeholder text; the school will provide the official history.",
+      "bn": "শাহাবুদ্দিন মেমোরিয়াল স্কুল প্রথম থেকে দশম শ্রেণির একটি বিদ্যালয়, যা নিরাপদ ও যত্নশীল পরিবেশে মানসম্মত শিক্ষা দিতে প্রতিশ্রুতিবদ্ধ।\n\nইতিহাস অংশে বিদ্যালয়ের সূচনা, বিকাশ এবং এর পেছনের মানুষদের কথা থাকবে। এটি নমুনা লেখা; বিদ্যালয় কর্তৃপক্ষ আনুষ্ঠানিক ইতিহাস সরবরাহ করবে।"
+    },
+    "author": null,
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "mission",
+    "slug": "mission",
+    "title": { "en": "Our Mission", "bn": "আমাদের লক্ষ্য" },
+    "body": {
+      "en": "To give every child a strong academic foundation, good character and the confidence to serve the country.\n\nPlaceholder text pending management approval.",
+      "bn": "প্রতিটি শিশুকে শক্ত একাডেমিক ভিত্তি, সুচরিত্র এবং দেশের সেবায় আত্মবিশ্বাসী করে গড়ে তোলা।\n\nব্যবস্থাপনা কমিটির অনুমোদন সাপেক্ষে নমুনা লেখা।"
+    },
+    "author": null,
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "vision",
+    "slug": "vision",
+    "title": { "en": "Our Vision", "bn": "আমাদের স্বপ্ন" },
+    "body": {
+      "en": "A school where curiosity, discipline and kindness grow together.\n\nPlaceholder text pending management approval.",
+      "bn": "এমন একটি বিদ্যালয় যেখানে কৌতূহল, শৃঙ্খলা ও সহমর্মিতা একসঙ্গে বেড়ে ওঠে।\n\nব্যবস্থাপনা কমিটির অনুমোদন সাপেক্ষে নমুনা লেখা।"
+    },
+    "author": null,
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "headteacher-message",
+    "slug": "headteacher-message",
+    "title": { "en": "Message from the Headteacher", "bn": "প্রধান শিক্ষকের বাণী" },
+    "body": {
+      "en": "Dear students, guardians and visitors,\n\nWelcome to Shahabuddin Memorial School. We work every day to help each child learn well and grow into a responsible citizen.\n\nThis is placeholder text. The Headteacher will provide the official message.",
+      "bn": "প্রিয় শিক্ষার্থী, অভিভাবক ও দর্শনার্থী,\n\nশাহাবুদ্দিন মেমোরিয়াল স্কুলে আপনাদের স্বাগতম। প্রতিটি শিশু যেন ভালোভাবে শেখে এবং দায়িত্বশীল নাগরিক হয়ে ওঠে, সেজন্য আমরা প্রতিদিন কাজ করি।\n\nএটি নমুনা লেখা। প্রধান শিক্ষক আনুষ্ঠানিক বাণী সরবরাহ করবেন।"
+    },
+    "author": { "en": "Rahima Akter, Headteacher", "bn": "রহিমা আক্তার, প্রধান শিক্ষক" },
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "admission-info",
+    "slug": "admission-info",
+    "title": { "en": "Admission Information", "bn": "ভর্তি তথ্য" },
+    "body": {
+      "en": "Admission is open for Classes 1–10 subject to available seats. Submit the enquiry form below and the school office will contact you with the next steps.\n\nThe official admission procedure, dates and fees are pending management confirmation.",
+      "bn": "আসন থাকা সাপেক্ষে প্রথম থেকে দশম শ্রেণিতে ভর্তি চলছে। নিচের ফরমটি পূরণ করলে স্কুল অফিস পরবর্তী ধাপ জানিয়ে যোগাযোগ করবে।\n\nআনুষ্ঠানিক ভর্তি পদ্ধতি, তারিখ ও ফি ব্যবস্থাপনা কমিটির নিশ্চিতকরণের অপেক্ষায়।"
+    },
+    "author": null,
+    "status": "PUBLISHED"
+  },
+  {
+    "id": "facilities-draft",
+    "slug": "facilities",
+    "title": { "en": "School Facilities (Draft)", "bn": "বিদ্যালয়ের সুবিধা (খসড়া)" },
+    "body": { "en": "Draft page.", "bn": "খসড়া পাতা।" },
+    "author": null,
+    "status": "DRAFT"
+  }
+]

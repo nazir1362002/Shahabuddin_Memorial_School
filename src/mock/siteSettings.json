@@ -1,0 +1,26 @@
+{
+  "schoolName": {
+    "en": "Shahabuddin Memorial School",
+    "bn": "শাহাবুদ্দিন মেমোরিয়াল স্কুল"
+  },
+  "tagline": {
+    "en": "Learning with character",
+    "bn": "জ্ঞান ও চরিত্রের পথে"
+  },
+  "logo": "/assets/school_logo.jpg",
+  "address": {
+    "en": "Placeholder address – to be confirmed by the school",
+    "bn": "নমুনা ঠিকানা – বিদ্যালয় কর্তৃপক্ষ নিশ্চিত করবে"
+  },
+  "phone": "01700-000000",
+  "email": "info@example.edu.bd",
+  "officeHours": {
+    "en": "Sun–Thu, 8:00 am – 3:00 pm",
+    "bn": "রবি–বৃহস্পতি, সকাল ৮:০০ – দুপুর ৩:০০"
+  },
+  "mapEmbedUrl": "",
+  "social": {
+    "facebook": "https://facebook.com/",
+    "youtube": "https://youtube.com/"
+  }
+}

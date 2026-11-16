@@ -1,0 +1,23 @@
+{
+  "albums": [
+    { "id": "al-1", "title": { "en": "Annual Sports Day", "bn": "বার্ষিক ক্রীড়া দিবস" }, "category": "sports", "cover": "/assets/placeholder.jpg", "status": "PUBLISHED" },
+    { "id": "al-2", "title": { "en": "Science Fair", "bn": "বিজ্ঞান মেলা" }, "category": "academic", "cover": "/assets/placeholder.jpg", "status": "PUBLISHED" },
+    { "id": "al-3", "title": { "en": "Cultural Programme", "bn": "সাংস্কৃতিক অনুষ্ঠান" }, "category": "cultural", "cover": "/assets/placeholder.jpg", "status": "PUBLISHED" },
+    { "id": "al-4", "title": { "en": "Campus & Classrooms", "bn": "ক্যাম্পাস ও শ্রেণিকক্ষ" }, "category": "campus", "cover": "/assets/placeholder.jpg", "status": "PUBLISHED" },
+    { "id": "al-5", "title": { "en": "Study Tour (Draft)", "bn": "শিক্ষা সফর (খসড়া)" }, "category": "cultural", "cover": "/assets/placeholder.jpg", "status": "DRAFT" }
+  ],
+  "images": [
+    { "id": "gi-01", "albumId": "al-1", "caption": { "en": "100m race", "bn": "১০০ মিটার দৌড়" }, "src": "/assets/placeholder.jpg" },
+    { "id": "gi-02", "albumId": "al-1", "caption": { "en": "Prize giving", "bn": "পুরস্কার বিতরণ" }, "src": "/assets/placeholder.jpg" },
+    { "id": "gi-03", "albumId": "al-1", "caption": { "en": "March past", "bn": "মার্চ পাস্ট" }, "src": "/assets/placeholder.jpg" },
+    { "id": "gi-04", "albumId": "al-2", "caption": { "en": "Project display", "bn": "প্রকল্প প্রদর্শনী" }, "src": "/assets/placeholder.jpg" },
+    { "id": "gi-05", "albumId": "al-2", "caption": { "en": "Judges visiting", "bn": "বিচারকদের পরিদর্শন" }, "src": "/assets/placeholder.jpg" },
+    { "id": "gi-06", "albumId": "al-3", "caption": { "en": "Group song", "bn": "দলীয় সংগীত" }, "src": "/assets/placeholder.jpg" },
+    { "id": "gi-07", "albumId": "al-3", "caption": { "en": "Recitation", "bn": "আবৃত্তি" }, "src": "/assets/placeholder.jpg" },
+    { "id": "gi-08", "albumId": "al-3", "caption": { "en": "Dance performance", "bn": "নৃত্য পরিবেশনা" }, "src": "/assets/placeholder.jpg" },
+    { "id": "gi-09", "albumId": "al-4", "caption": { "en": "Main building", "bn": "মূল ভবন" }, "src": "/assets/placeholder.jpg" },
+    { "id": "gi-10", "albumId": "al-4", "caption": { "en": "Classroom", "bn": "শ্রেণিকক্ষ" }, "src": "/assets/placeholder.jpg" },
+    { "id": "gi-11", "albumId": "al-4", "caption": { "en": "Playground", "bn": "খেলার মাঠ" }, "src": "/assets/placeholder.jpg" },
+    { "id": "gi-12", "albumId": "al-5", "caption": { "en": "Bus departure (draft)", "bn": "বাস যাত্রা (খসড়া)" }, "src": "/assets/placeholder.jpg" }
+  ]
+}
