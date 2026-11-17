@@ -53,7 +53,7 @@
     "bothLanguages": "Add this in both English and Bangla before publishing."
   },
   "footer": {
-    "about": "A school for Classes 1–10, teaching in Bangla and English.",
+    "about": "A school for Classes 1–12, teaching in Bangla and English.",
     "quickLinks": "Quick links",
     "resources": "Resources",
     "contact": "Contact",
@@ -61,7 +61,7 @@
     "adminLogin": "Staff sign in"
   },
   "home": {
-    "metaDescription": "Notices, results, admission and news from Shahabuddin Memorial School, Classes 1–10.",
+    "metaDescription": "Notices, results, admission and news from Shahabuddin Memorial School, Classes 1–12.",
     "heroLabel": "School highlights",
     "latest": "Latest",
     "quickAccess": "Quick access",
@@ -72,8 +72,8 @@
     "statClasses": "Classes",
     "statSections": "Sections",
     "statTeachers": "Teachers & staff",
-    "slide1Title": "Learning with character",
-    "slide1Text": "Classes 1 to 10, taught in a safe and caring school.",
+    "slide1Title": "Welcome to Shahabuddin Memorial School and College",
+    "slide1Text": "Classes 1 to 12, taught in a safe and caring school.",
     "slide1Cta": "About our school",
     "slide2Title": "Admission enquiries are open",
     "slide2Text": "Tell us which class you are interested in and the office will contact you.",
@@ -93,9 +93,9 @@
     }
   },
   "about": {
-    "metaDescription": "The history and background of Shahabuddin Memorial School.",
-    "mvDescription": "The mission and vision of Shahabuddin Memorial School.",
-    "messageDescription": "A message from the Headteacher of Shahabuddin Memorial School."
+    "metaDescription": "The history and background of Shahabuddin Memorial School and Colle.",
+    "mvDescription": "The mission and vision of Shahabuddin Memorial School and College.",
+    "messageDescription": "A message from the Headteacher of Shahabuddin Memorial School and College."
   },
   "academics": {
     "metaDescription": "Primary and secondary classes and subjects at Shahabuddin Memorial School.",
@@ -104,7 +104,7 @@
     "syllabus": "Syllabus downloads"
   },
   "teachers": {
-    "metaDescription": "Teachers and staff of Shahabuddin Memorial School.",
+    "metaDescription": "Teachers and staff of Shahabuddin Memorial School and College.",
     "teachers": "Teachers",
     "staff": "Staff",
     "searchPlaceholder": "Search by name or designation"
