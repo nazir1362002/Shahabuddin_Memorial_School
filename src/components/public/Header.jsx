@@ -2,15 +2,23 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import {
+  ChevronDown,
+  Menu,
+  Phone,
+  Mail,
+  X,
+  BookOpen,
+  Target,
+  UserRound,
+  Users,
+  FileText,
+  Award,
   Home,
   Info,
   GraduationCap,
   Megaphone,
+  Newspaper,
   Images,
-  Phone,
-  ChevronDown,
-  Menu,
-  X,
 } from 'lucide-react';
 
 import { useI18n } from '../../i18n/I18nContext.jsx';
@@ -20,30 +28,50 @@ import Button from '../ui/Button.jsx';
 
 // Main navigation: existing routes are preserved.
 const NAV = [
-  { key: 'home', to: '/', icon: Home },
+  {
+    key: 'home',
+    to: '/',
+    icon: Home,
+  },
   {
     key: 'about',
     icon: Info,
     children: [
-      { key: 'history', to: '/about' },
-      { key: 'missionVision', to: '/about/mission-vision' },
-      { key: 'headteacher', to: '/about/headteacher-message' },
-      { key: 'teachers', to: '/teachers' },
+      { key: 'history', to: '/about', icon: BookOpen },
+      { key: 'missionVision', to: '/about/mission-vision', icon: Target },
+      { key: 'headteacher', to: '/about/headteacher-message', icon: UserRound },
+      { key: 'teachers', to: '/teachers', icon: Users },
     ],
   },
   {
     key: 'academics',
     icon: GraduationCap,
     children: [
-      { key: 'academicInfo', to: '/academics' },
-      { key: 'results', to: '/results' },
-      { key: 'downloads', to: '/downloads' },
+      { key: 'academicInfo', to: '/academics', icon: BookOpen },
+      { key: 'results', to: '/results', icon: Award },
+      { key: 'downloads', to: '/downloads', icon: FileText },
     ],
   },
-  { key: 'notices', to: '/notices', icon: Megaphone },
-  { key: 'newsEvents', to: '/news', icon: Images },
-  { key: 'gallery', to: '/gallery', icon: Images },
-  { key: 'contact', to: '/contact', icon: Phone },
+  {
+    key: 'notices',
+    to: '/notices',
+    icon: Megaphone,
+  },
+  {
+    key: 'newsEvents',
+    to: '/news',
+    icon: Newspaper,
+  },
+  {
+    key: 'gallery',
+    to: '/gallery',
+    icon: Images,
+  },
+  {
+    key: 'contact',
+    to: '/contact',
+    icon: Phone,
+  },
 ];
 
 export default function Header() {
@@ -130,9 +158,8 @@ export default function Header() {
                 return (
                   <li
                     key={item.key}
-                    className={`nav__item ${
-                      item.children ? 'nav__item--has-sub' : ''
-                    }`}
+                    className={`nav__item ${item.children ? 'nav__item--has-sub' : ''
+                      }`}
                   >
                     {item.children ? (
                       <>
@@ -141,7 +168,7 @@ export default function Header() {
                           className="nav__link"
                           aria-haspopup="true"
                         >
-                          <Icon size={17} aria-hidden="true" />
+                          {Icon && <Icon size={17} aria-hidden="true" />}
                           <span>{t(`nav.${item.key}`)}</span>
                           <ChevronDown
                             className="nav__arrow"
@@ -151,17 +178,18 @@ export default function Header() {
                         </button>
 
                         <ul className="nav__sub">
-                          {item.children.map((child) => (
-                            <li key={child.key}>
-                              <NavLink
-                                to={child.to}
-                                end
-                                className="nav__sublink"
-                              >
-                                {t(`nav.${child.key}`)}
-                              </NavLink>
-                            </li>
-                          ))}
+                          {item.children.map((child) => {
+                            const Icon = child.icon;
+
+                            return (
+                              <li key={child.key}>
+                                <NavLink to={child.to} end className="nav__sublink">
+                                  {Icon && <Icon size={17} aria-hidden="true" />}
+                                  <span>{t(`nav.${child.key}`)}</span>
+                                </NavLink>
+                              </li>
+                            );
+                          })}
                         </ul>
                       </>
                     ) : (
@@ -170,7 +198,7 @@ export default function Header() {
                         end={item.to === '/'}
                         className="nav__link"
                       >
-                        <Icon size={17} aria-hidden="true" />
+                        {Icon && <Icon size={17} aria-hidden="true" />}
                         <span>{t(`nav.${item.key}`)}</span>
                       </NavLink>
                     )}

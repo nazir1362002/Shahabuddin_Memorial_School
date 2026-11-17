@@ -225,19 +225,30 @@
 }
 
 .nav__sublink {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   padding: 11px 16px;
-  color: #34445f;
-  font-size: 0.93rem;
-  font-weight: 500;
+  color: var(--color-text);
   text-decoration: none;
+  font-size: 15px;
   transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav__sublink svg {
+  flex-shrink: 0;
+  color: #647fbd;
 }
 
 .nav__sublink:hover,
 .nav__sublink.active {
-  background: #edf2fb;
-  color: #34518f;
+  background: #f0f4ff;
+  color: var(--color-primary);
+}
+
+.nav__sublink:hover svg,
+.nav__sublink.active svg {
+  color: var(--color-primary);
 }
 
 /* Hamburger button: hidden on desktop */
