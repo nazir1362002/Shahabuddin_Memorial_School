@@ -118,12 +118,7 @@ export default function Header() {
           <div className="header-actions">
             <LangToggle />
 
-            <Button
-              to="/admission"
-              variant="secondary"
-              size="sm"
-              className="header-actions__cta"
-            >
+            <Button to="/admission" variant="primary" size="sm" className="header-actions__cta">
               {t('nav.admission')}
             </Button>
 
