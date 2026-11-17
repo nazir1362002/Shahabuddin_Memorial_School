@@ -651,49 +651,141 @@
 }
 
 /* ---------- Home: news ticker ---------- */
+/* Latest Notice Ticker */
 .ticker {
-  background: var(--color-bg-tint);
-  border-bottom: 1px solid var(--color-border);
-  font-size: 0.95rem;
+  overflow: hidden;
+  background: whitesmoke;
+  color: #fff;
 }
 
 .ticker__inner {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding-top: 8px;
-  padding-bottom: 8px;
-  overflow: hidden;
+  gap: 20px;
+  min-height: 46px;
 }
 
+
+/* Interactive Latest Label */
 .ticker__label {
-  flex: none;
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 2px 12px;
+  gap: 9px;
+  padding: 8px 10px;
   background: var(--color-secondary);
   color: #fff;
-  border-radius: 999px;
-  font-weight: 600;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 8px;
+  /* Rounded corners */
+  transition: background 0.25s ease, transform 0.25s ease;
+  z-index: 2;
+}
+
+.ticker__label:hover {
+  background: var(--color-secondary-dark);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.ticker__live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  animation: latest-pulse 1.5s infinite;
+}
+
+@keyframes latest-pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.6);
+  }
+
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker__live-dot {
+    animation: none;
+  }
+}
+
+.ticker__viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .ticker__list {
   display: flex;
-  gap: 28px;
-  overflow-x: auto;
-  white-space: nowrap;
-  scrollbar-width: none;
+  align-items: center;
+  gap: 60px;
+  width: max-content;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  animation: notice-scroll 20s linear infinite;
+}
+
+.ticker__list:hover {
+  animation-play-state: paused;
+}
+
+.ticker__list li {
+  flex-shrink: 0;
 }
 
 .ticker__list a {
+  color: #0e0e0e;
   text-decoration: none;
-  color: var(--color-text);
+  font-weight: 500;
 }
 
 .ticker__list a:hover {
-  color: var(--color-secondary);
+  color: var(--color-accent);
   text-decoration: underline;
+}
+
+@keyframes notice-scroll {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .ticker__inner {
+    gap: 10px;
+  }
+
+  .ticker__label {
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+
+  .ticker__list {
+    gap: 35px;
+    animation-duration: 25s;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .ticker__list {
+    animation: none;
+  }
 }
 
 /* ---------- Home: hero ---------- */

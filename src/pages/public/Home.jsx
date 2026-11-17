@@ -66,12 +66,22 @@ export default function Home() {
       {data && data.notices.length > 0 && (
         <div className="ticker">
           <div className="container ticker__inner">
-            <span className="ticker__label"><Megaphone size={16} aria-hidden="true" /> {t('home.latest')}</span>
-            <ul className="ticker__list">
-              {data.notices.slice(0, 3).map((n) => (
-                <li key={n.id}><Link to={`/notices/${n.id}`}>{tr(n.title)}</Link></li>
-              ))}
-            </ul>
+            <Link to="/notices" className="ticker__label">
+              <span className="ticker__live-dot" />
+              <Megaphone size={17} aria-hidden="true" />
+              <span>{t('home.latest')}</span>
+            </Link>
+            <div className="ticker__viewport">
+              <ul className="ticker__list">
+                {data.notices.slice(0, 3).map((n) => (
+                  <li key={n.id}>
+                    <Link to={`/notices/${n.id}`}>
+                      {tr(n.title)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       )}
