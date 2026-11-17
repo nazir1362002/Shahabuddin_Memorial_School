@@ -20,7 +20,7 @@ export default function HeadteacherMessage() {
             {(page) => (
               <div className="message message--page">
                 <figure className="message__figure">
-                  <img src="/assets/placeholder.jpg" alt={tr(page.author)} className="message__photo" />
+                  <img src="/assets/principal.jpg" alt={tr(page.author)} className="message__photo" />
                   {page.author && <figcaption>{tr(page.author)}</figcaption>}
                 </figure>
                 <article>

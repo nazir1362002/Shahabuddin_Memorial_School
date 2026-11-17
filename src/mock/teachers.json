@@ -2,73 +2,145 @@
   {
     "id": "t-001",
     "type": "teacher",
-    "name": { "en": "Rahima Akter", "bn": "রহিমা আক্তার" },
-    "designation": { "en": "Headteacher", "bn": "প্রধান শিক্ষক" },
-    "bio": { "en": "Leads the school's academic programme. Placeholder biography.", "bn": "বিদ্যালয়ের একাডেমিক কার্যক্রম পরিচালনা করেন। নমুনা পরিচিতি।" },
-    "photo": "/assets/placeholder.jpg",
+    "name": {
+      "en": "Rahima Akter",
+      "bn": "রহিমা আক্তার"
+    },
+    "designation": {
+      "en": "Headteacher",
+      "bn": "প্রধান শিক্ষক"
+    },
+    "bio": {
+      "en": "Leads the school's academic programme. Placeholder biography.",
+      "bn": "বিদ্যালয়ের একাডেমিক কার্যক্রম পরিচালনা করেন। নমুনা পরিচিতি।"
+    },
+    "photo": "/assets/principal.jpg",
     "status": "PUBLISHED"
   },
   {
     "id": "t-002",
     "type": "teacher",
-    "name": { "en": "Abdul Karim", "bn": "আব্দুল করিম" },
-    "designation": { "en": "Assistant Headteacher", "bn": "সহকারী প্রধান শিক্ষক" },
-    "bio": { "en": "Teaches Mathematics for secondary classes. Placeholder biography.", "bn": "মাধ্যমিক শ্রেণির গণিত পড়ান। নমুনা পরিচিতি।" },
-    "photo": "/assets/placeholder.jpg",
+    "name": {
+      "en": "Abdul Karim",
+      "bn": "আব্দুল করিম"
+    },
+    "designation": {
+      "en": "Assistant Headteacher",
+      "bn": "সহকারী প্রধান শিক্ষক"
+    },
+    "bio": {
+      "en": "Teaches Mathematics for secondary classes. Placeholder biography.",
+      "bn": "মাধ্যমিক শ্রেণির গণিত পড়ান। নমুনা পরিচিতি।"
+    },
+    "photo": "/assets/principal.jpg",
     "status": "PUBLISHED"
   },
   {
     "id": "t-003",
     "type": "teacher",
-    "name": { "en": "Nasrin Sultana", "bn": "নাসরিন সুলতানা" },
-    "designation": { "en": "Senior Teacher, Bangla", "bn": "জ্যেষ্ঠ শিক্ষক, বাংলা" },
-    "bio": { "en": "Placeholder biography.", "bn": "নমুনা পরিচিতি।" },
-    "photo": "/assets/placeholder.jpg",
+    "name": {
+      "en": "Nasrin Sultana",
+      "bn": "নাসরিন সুলতানা"
+    },
+    "designation": {
+      "en": "Senior Teacher, Bangla",
+      "bn": "জ্যেষ্ঠ শিক্ষক, বাংলা"
+    },
+    "bio": {
+      "en": "Placeholder biography.",
+      "bn": "নমুনা পরিচিতি।"
+    },
+    "photo": "/assets/principal.jpg",
     "status": "PUBLISHED"
   },
   {
     "id": "t-004",
     "type": "teacher",
-    "name": { "en": "Mizanur Rahman", "bn": "মিজানুর রহমান" },
-    "designation": { "en": "Teacher, English", "bn": "শিক্ষক, ইংরেজি" },
-    "bio": { "en": "Placeholder biography.", "bn": "নমুনা পরিচিতি।" },
-    "photo": "/assets/placeholder.jpg",
+    "name": {
+      "en": "Mizanur Rahman",
+      "bn": "মিজানুর রহমান"
+    },
+    "designation": {
+      "en": "Teacher, English",
+      "bn": "শিক্ষক, ইংরেজি"
+    },
+    "bio": {
+      "en": "Placeholder biography.",
+      "bn": "নমুনা পরিচিতি।"
+    },
+    "photo": "/assets/principal.jpg",
     "status": "PUBLISHED"
   },
   {
     "id": "t-005",
     "type": "teacher",
-    "name": { "en": "Farzana Haque", "bn": "ফারজানা হক" },
-    "designation": { "en": "Teacher, Science", "bn": "শিক্ষক, বিজ্ঞান" },
-    "bio": { "en": "Placeholder biography.", "bn": "নমুনা পরিচিতি।" },
-    "photo": "/assets/placeholder.jpg",
+    "name": {
+      "en": "Farzana Haque",
+      "bn": "ফারজানা হক"
+    },
+    "designation": {
+      "en": "Teacher, Science",
+      "bn": "শিক্ষক, বিজ্ঞান"
+    },
+    "bio": {
+      "en": "Placeholder biography.",
+      "bn": "নমুনা পরিচিতি।"
+    },
+    "photo": "/assets/principal.jpg",
     "status": "PUBLISHED"
   },
   {
     "id": "t-006",
     "type": "staff",
-    "name": { "en": "Shahidul Islam", "bn": "শহিদুল ইসলাম" },
-    "designation": { "en": "Office Assistant", "bn": "অফিস সহকারী" },
-    "bio": { "en": "Placeholder biography.", "bn": "নমুনা পরিচিতি।" },
-    "photo": "/assets/placeholder.jpg",
+    "name": {
+      "en": "Shahidul Islam",
+      "bn": "শহিদুল ইসলাম"
+    },
+    "designation": {
+      "en": "Office Assistant",
+      "bn": "অফিস সহকারী"
+    },
+    "bio": {
+      "en": "Placeholder biography.",
+      "bn": "নমুনা পরিচিতি।"
+    },
+    "photo": "/assets/principal.jpg",
     "status": "PUBLISHED"
   },
   {
     "id": "t-007",
     "type": "teacher",
-    "name": { "en": "Tanvir Ahmed", "bn": "তানভীর আহমেদ" },
-    "designation": { "en": "Teacher, ICT (new)", "bn": "শিক্ষক, আইসিটি (নতুন)" },
-    "bio": { "en": "Draft profile awaiting approval.", "bn": "অনুমোদনের অপেক্ষায় থাকা খসড়া।" },
-    "photo": "/assets/placeholder.jpg",
+    "name": {
+      "en": "Tanvir Ahmed",
+      "bn": "তানভীর আহমেদ"
+    },
+    "designation": {
+      "en": "Teacher, ICT (new)",
+      "bn": "শিক্ষক, আইসিটি (নতুন)"
+    },
+    "bio": {
+      "en": "Draft profile awaiting approval.",
+      "bn": "অনুমোদনের অপেক্ষায় থাকা খসড়া।"
+    },
+    "photo": "/assets/principal.jpg",
     "status": "DRAFT"
   },
   {
     "id": "t-008",
     "type": "staff",
-    "name": { "en": "Salma Begum", "bn": "সালমা বেগম" },
-    "designation": { "en": "Librarian (draft)", "bn": "গ্রন্থাগারিক (খসড়া)" },
-    "bio": { "en": "Draft profile.", "bn": "খসড়া প্রোফাইল।" },
-    "photo": "/assets/placeholder.jpg",
+    "name": {
+      "en": "Salma Begum",
+      "bn": "সালমা বেগম"
+    },
+    "designation": {
+      "en": "Librarian (draft)",
+      "bn": "গ্রন্থাগারিক (খসড়া)"
+    },
+    "bio": {
+      "en": "Draft profile.",
+      "bn": "খসড়া প্রোফাইল।"
+    },
+    "photo": "/assets/principal.jpg",
     "status": "DRAFT"
   }
 ]

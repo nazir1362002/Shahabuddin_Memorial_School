@@ -1,6 +1,14 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Bell, FileText, GraduationCap, Download, Megaphone, MapPin, Phone, Mail, Calendar } from 'lucide-react';
+import {
+  Bell, FileText, GraduationCap, Download, Megaphone, MapPin, Phone, Mail, Calendar, ChevronRight, BusFront,
+  Monitor,
+  Trophy,
+  FlaskConical,
+  BookOpen,
+  ArrowLeft,
+  ArrowRight
+} from 'lucide-react';
 import { api } from '../../api/client.js';
 import { useAsync } from '../../hooks/useAsync.js';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta.js';
@@ -50,6 +58,7 @@ const QUICK = [
   { to: '/admission', icon: GraduationCap, key: 'admission' },
   { to: '/downloads', icon: Download, key: 'downloads' },
 ];
+
 
 export default function Home() {
   const { t, tr, fmtNum, fmtDate } = useI18n();
@@ -112,7 +121,39 @@ export default function Home() {
 
           return (
             <>
+              {/* About + numbers drawn from the data */}
+              {history && (
+                <section className="section">
+                  <div className="container about-split">
+                    <div>
+                      <SectionTitle title={tr(history.title)} />
+                      <p>{paragraphs(tr(history.body))[0]}</p>
+                      <Button to="/about" variant="primary">{t('home.learnMore')}</Button>
+                    </div>
+                    <dl className="stats">
+                      <div><dt>{t('home.statClasses')}</dt><dd>{fmtNum(d.classCount)}</dd></div>
+                      <div><dt>{t('home.statSections')}</dt><dd>{fmtNum(d.sectionCount)}</dd></div>
+                      <div><dt>{t('home.statTeachers')}</dt><dd>{fmtNum(d.teacherCount)}</dd></div>
+                    </dl>
+                  </div>
+                </section>
+              )}
 
+
+              {/* Headteacher's message */}
+              {message && (
+                <section className="section section--tint">
+                  <div className="container message">
+                    <img src="/assets/principal.jpg" alt="" className="message__photo" />
+                    <div>
+                      <SectionTitle title={tr(message.title)} />
+                      <p className="message__text">{paragraphs(tr(message.body)).slice(0, 2).join(' ')}</p>
+                      {message.author && <p className="message__author">{tr(message.author)}</p>}
+                      <Button to="/about/headteacher-message" variant="outline">{t('common.readMore')}</Button>
+                    </div>
+                  </div>
+                </section>
+              )}
               {/* Notice Board + Upcoming Events */}
               <section className="section home-updates">
                 <div className="container home-split">
@@ -147,7 +188,7 @@ export default function Home() {
                     </ul>
                   </div>
 
-                  {/* Upcoming Events */}
+                  {/* Upcoming Events 
                   <aside
                     className="updates-panel updates-panel--events"
                     aria-label={t('home.upcoming')}
@@ -186,44 +227,67 @@ export default function Home() {
                         ))}
                       </ul>
                     )}
+                  </aside>*/}
+
+                  <aside aria-label={t('home.upcoming')}>
+                    <SectionTitle title={t('home.upcoming')} as="h2" />
+
+                    {upcoming.length === 0 ? (
+                      <p className="muted">{t('home.noUpcoming')}</p>
+                    ) : (
+                      <ul className="upcoming">
+                        {upcoming.map((e, i) => {
+                          const eventDate = new Date(e.eventDate);
+
+                          return (
+                            <li key={e.id} className="upcoming__item">
+                              <Link
+                                to={`/news/event/${e.id}`}
+                                className="upcoming__link"
+                              >
+                                <div className={`upcoming__date upcoming__date--${i % 5}`}>
+                                  <strong>{fmtNum(eventDate.getDate())}</strong>
+                                  <span>
+                                    {fmtDate(e.eventDate, { month: 'short' })}
+                                  </span>
+                                </div>
+
+                                <div className="upcoming__main">
+                                  <div className="upcoming__title-wrap">
+                                    <span className="upcoming__title">
+                                      {tr(e.title)}
+                                    </span>
+                                  </div>
+
+                                  <span className="upcoming__meta">
+                                    <Calendar size={14} />
+                                    {fmtDate(e.eventDate)}
+                                  </span>
+
+                                  {e.location && (
+                                    <span className="upcoming__location">
+                                      <MapPin size={13} />
+                                      {tr(e.location)}
+                                    </span>
+                                  )}
+                                </div>
+
+                                <ChevronRight
+                                  size={20}
+                                  className="upcoming__arrow"
+                                />
+                              </Link>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    )}
                   </aside>
+
+
 
                 </div>
               </section>
-
-
-              {/* Headteacher's message */}
-              {message && (
-                <section className="section section--tint">
-                  <div className="container message">
-                    <img src="/assets/placeholder.jpg" alt="" className="message__photo" />
-                    <div>
-                      <SectionTitle title={tr(message.title)} />
-                      <p className="message__text">{paragraphs(tr(message.body)).slice(0, 2).join(' ')}</p>
-                      {message.author && <p className="message__author">{tr(message.author)}</p>}
-                      <Button to="/about/headteacher-message" variant="outline">{t('common.readMore')}</Button>
-                    </div>
-                  </div>
-                </section>
-              )}
-
-              {/* About + numbers drawn from the data */}
-              {history && (
-                <section className="section">
-                  <div className="container about-split">
-                    <div>
-                      <SectionTitle title={tr(history.title)} />
-                      <p>{paragraphs(tr(history.body))[0]}</p>
-                      <Button to="/about" variant="primary">{t('home.learnMore')}</Button>
-                    </div>
-                    <dl className="stats">
-                      <div><dt>{t('home.statClasses')}</dt><dd>{fmtNum(d.classCount)}</dd></div>
-                      <div><dt>{t('home.statSections')}</dt><dd>{fmtNum(d.sectionCount)}</dd></div>
-                      <div><dt>{t('home.statTeachers')}</dt><dd>{fmtNum(d.teacherCount)}</dd></div>
-                    </dl>
-                  </div>
-                </section>
-              )}
 
               {/* News & events with filter tabs */}
               <section className="section section--tint">
