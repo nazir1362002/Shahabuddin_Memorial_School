@@ -6,7 +6,7 @@ import { api } from '../api/client.js';
 const SettingsContext = createContext(null);
 
 const FALLBACK = {
-  schoolName: { en: 'Shahabuddin Memorial School', bn: 'শাহাবুদ্দিন মেমোরিয়াল স্কুল' },
+  schoolName: { en: 'Shahabuddin Memorial School and College', bn: 'শাহাবুদ্দিন মেমোরিয়াল স্কুল এন্ড কলেজ' },
   tagline: { en: '', bn: '' },
   logo: '/assets/school_logo.jpg',
   address: { en: '', bn: '' },
