@@ -58,6 +58,129 @@ const QUICK = [
   { to: '/admission', icon: GraduationCap, key: 'admission' },
   { to: '/downloads', icon: Download, key: 'downloads' },
 ];
+const FACILITIES = [
+  {
+    icon: BusFront,
+    title: { en: 'School Bus', bn: 'স্কুল বাস' },
+    description: {
+      en: 'Safe and convenient student transportation.',
+      bn: 'শিক্ষার্থীদের নিরাপদ ও সুবিধাজনক যাতায়াত ব্যবস্থা।'
+    }
+  },
+  {
+    icon: Monitor,
+    title: { en: 'Computer Lab', bn: 'কম্পিউটার ল্যাব' },
+    description: {
+      en: 'Technology-based learning facilities.',
+      bn: 'প্রযুক্তিনির্ভর শিক্ষা সুবিধা।'
+    }
+  },
+  {
+    icon: Trophy,
+    title: { en: 'Sports Field', bn: 'খেলার মাঠ' },
+    description: {
+      en: 'Space for sports and physical activities.',
+      bn: 'খেলাধুলা ও শারীরিক কার্যক্রমের জন্য খোলা মাঠ।'
+    }
+  },
+  {
+    icon: FlaskConical,
+    title: { en: 'Science Lab', bn: 'বিজ্ঞানাগার' },
+    description: {
+      en: 'Practical science learning environment.',
+      bn: 'ব্যবহারিক বিজ্ঞান শিক্ষার পরিবেশ।'
+    }
+  },
+  {
+    icon: BookOpen,
+    title: { en: 'Library', bn: 'লাইব্রেরি' },
+    description: {
+      en: 'A learning space with educational resources.',
+      bn: 'বিভিন্ন শিক্ষামূলক বই ও রিসোর্সের সংগ্রহ।'
+    }
+  }
+];
+function SchoolImageSlider({ images, tr }) {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    if (images.length < 2) return;
+
+    const timer = setInterval(() => {
+      setActive((current) => (current + 1) % images.length);
+    }, 4000);
+
+    return () => clearInterval(timer);
+  }, [images.length]);
+
+  if (!images.length) {
+    return (
+      <div className="school-slider school-slider--empty">
+        <BookOpen size={42} />
+        <p>School photographs will appear here.</p>
+      </div>
+    );
+  }
+
+  const current = images[active];
+
+  return (
+    <div className="school-slider">
+      <img
+        key={current.id}
+        src={current.src}
+        alt={tr(current.caption) || 'School photograph'}
+        className="school-slider__image"
+        onError={(e) => {
+          e.currentTarget.src = '/assets/placeholder.jpg';
+        }}
+      />
+
+      <div className="school-slider__overlay">
+        <span>OUR CAMPUS</span>
+        <p>{tr(current.caption || current.title || '')}</p>
+      </div>
+
+      {images.length > 1 && (
+        <>
+          <button
+            type="button"
+            className="school-slider__arrow school-slider__arrow--prev"
+            onClick={() =>
+              setActive((active - 1 + images.length) % images.length)
+            }
+            aria-label="Previous photograph"
+          >
+            <ArrowLeft size={20} />
+          </button>
+
+          <button
+            type="button"
+            className="school-slider__arrow school-slider__arrow--next"
+            onClick={() =>
+              setActive((active + 1) % images.length)
+            }
+            aria-label="Next photograph"
+          >
+            <ArrowRight size={20} />
+          </button>
+
+          <div className="school-slider__dots">
+            {images.map((image, index) => (
+              <button
+                key={image.id}
+                type="button"
+                className={index === active ? 'is-active' : ''}
+                onClick={() => setActive(index)}
+                aria-label={`Show photograph ${index + 1}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 
 export default function Home() {
@@ -121,23 +244,55 @@ export default function Home() {
 
           return (
             <>
-              {/* About + numbers drawn from the data */}
-              {history && (
-                <section className="section">
-                  <div className="container about-split">
-                    <div>
-                      <SectionTitle title={tr(history.title)} />
-                      <p>{paragraphs(tr(history.body))[0]}</p>
-                      <Button to="/about" variant="primary">{t('home.learnMore')}</Button>
+              {/* About Our School and Facilities */}
+              <section className="section school-about-section">
+                <div className="container">
+                  <SectionTitle title="About Our School" />
+
+                  <div className="school-about-layout">
+
+                    {/* Left: Automatic image slider */}
+                    <div className="school-about-gallery">
+                      <SchoolImageSlider images={d.images} tr={tr} />
                     </div>
-                    <dl className="stats">
-                      <div><dt>{t('home.statClasses')}</dt><dd>{fmtNum(d.classCount)}</dd></div>
-                      <div><dt>{t('home.statSections')}</dt><dd>{fmtNum(d.sectionCount)}</dd></div>
-                      <div><dt>{t('home.statTeachers')}</dt><dd>{fmtNum(d.teacherCount)}</dd></div>
-                    </dl>
+
+                    {/* Right: School facilities */}
+                    <div className="school-about-content">
+                      <span className="school-about-eyebrow">
+                        {t('home.ourFacilities')}
+                      </span>
+
+                      <h2>
+                        {t('home.facilitiesHeading')}
+                      </h2>
+
+                      <p className="school-about-description">
+                        {t('home.facilitiesDescription')}
+                      </p>
+
+                      <div className="school-facilities-grid">
+                        {FACILITIES.map(({ icon: Icon, title, description }) => (
+                          <div className="school-facility" key={title.en}>
+                            <span className="school-facility__icon">
+                              <Icon size={23} />
+                            </span>
+
+                            <div>
+                              <h3>{tr(title)}</h3>
+                              <p>{tr(description)}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <Button to="/about" variant="primary">
+                        {t('home.learnMore')}
+                      </Button>
+                    </div>
+
                   </div>
-                </section>
-              )}
+                </div>
+              </section>
 
 
               {/* Headteacher's message */}

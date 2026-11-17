@@ -2506,3 +2506,226 @@ upcoming {
     animation: none;
   }
 }
+
+/*About our school section*/
+
+/* About Our School */
+.school-about-section {
+  background: #f7f9fc;
+}
+
+.school-about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 42px;
+  align-items: center;
+}
+
+/* Image slider */
+.school-slider {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #e8edf4;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+}
+
+.school-slider__image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  animation: school-image-enter 0.7s ease;
+}
+
+@keyframes school-image-enter {
+  from {
+    opacity: 0.5;
+    transform: scale(1.03);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.school-slider__overlay {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 55px 24px 25px;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+}
+
+.school-slider__overlay span {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.school-slider__overlay p {
+  margin: 7px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.school-slider__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #234b91;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.school-slider__arrow:hover {
+  background: #fff;
+}
+
+.school-slider__arrow--prev {
+  left: 15px;
+}
+
+.school-slider__arrow--next {
+  right: 15px;
+}
+
+.school-slider__dots {
+  position: absolute;
+  right: 0;
+  bottom: 15px;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+}
+
+.school-slider__dots button {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+}
+
+.school-slider__dots button.is-active {
+  width: 23px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.school-slider--empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+}
+
+/* Right content */
+.school-about-eyebrow {
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.school-about-content h2 {
+  margin: 10px 0 12px;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.3;
+}
+
+.school-about-description {
+  color: var(--color-text-muted);
+  line-height: 1.8;
+  margin-bottom: 22px;
+}
+
+/* Facilities */
+.school-facilities-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.school-facility {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  min-width: 0;
+  padding: 13px;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.school-facility:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.07);
+}
+
+.school-facility__icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  color: var(--color-primary);
+  background: #eaf1fb;
+  border-radius: 9px;
+}
+
+.school-facility h3 {
+  margin: 0 0 4px;
+  font-size: 14px;
+}
+
+.school-facility p {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .school-about-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .school-slider {
+    height: 380px;
+  }
+}
+
+@media (max-width: 600px) {
+  .school-slider {
+    height: 280px;
+  }
+
+  .school-facilities-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .school-slider__image {
+    animation: none;
+  }
+}
