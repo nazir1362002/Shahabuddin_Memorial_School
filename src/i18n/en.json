@@ -204,6 +204,7 @@
     "subject": "Subject",
     "message": "Message",
     "submit": "Send message",
+    "getDirections": "Get Directions",
     "successTitle": "Message sent",
     "successText": "Thank you. We will reply as soon as we can.",
     "mapTitle": "School location map",

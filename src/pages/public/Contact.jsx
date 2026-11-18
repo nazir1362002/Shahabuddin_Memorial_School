@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CheckCircle2, MapPin, Phone, Mail, Clock } from 'lucide-react';
+import { CheckCircle2, MapPin, Phone, Mail, Clock, Navigation } from 'lucide-react';
 import { api } from '../../api/client.js';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta.js';
 import { useForm } from '../../hooks/useForm.js';
@@ -14,6 +14,7 @@ import Card from '../../components/ui/Card.jsx';
 // Contact details, map and enquiry form (FR-017, FR-018).
 // Fields: name, email, phone, subject, message.
 const EMPTY = { name: '', email: '', phone: '', subject: '', message: '' };
+const SCHOOL_MAP_URL = 'https://maps.app.goo.gl/r3mXGrMZ57334NRu8';
 
 export default function Contact() {
   const { t, tr } = useI18n();
@@ -55,7 +56,17 @@ export default function Contact() {
           <div>
             <h2 className="article-title">{tr(settings.schoolName)}</h2>
             <ul className="contact-list contact-list--large">
-              <li><MapPin size={20} aria-hidden="true" /> <span>{tr(settings.address)}</span></li>
+              <li>
+                <MapPin size={20} aria-hidden="true" />
+                <a
+                  href={SCHOOL_MAP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-address-link"
+                >
+                  {tr(settings.address)}
+                </a>
+              </li>
               <li><Phone size={20} aria-hidden="true" /> <a href={`tel:${settings.phone}`}>{settings.phone}</a></li>
               <li><Mail size={20} aria-hidden="true" /> <a href={`mailto:${settings.email}`}>{settings.email}</a></li>
               {settings.officeHours && <li><Clock size={20} aria-hidden="true" /> <span>{tr(settings.officeHours)}</span></li>}
@@ -70,6 +81,15 @@ export default function Contact() {
                 </div>
               )}
             </Card>
+            <a
+              href={SCHOOL_MAP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="map-directions-link"
+            >
+              <Navigation size={17} aria-hidden="true" />
+              {t('contact.getDirections')}
+            </a>
           </div>
 
           <Card as="section" className="form-card" aria-labelledby="contact-heading">

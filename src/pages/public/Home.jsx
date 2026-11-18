@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   UserRound,
   Award,
+  Navigation
 } from 'lucide-react';
 import { api } from '../../api/client.js';
 import { useAsync } from '../../hooks/useAsync.js';
@@ -27,6 +28,8 @@ import Button from '../../components/ui/Button.jsx';
 import Card from '../../components/ui/Card.jsx';
 import Tabs from '../../components/ui/Tabs.jsx';
 import { AsyncView } from '../../components/ui/StateBlock.jsx';
+
+const SCHOOL_MAP_URL = 'https://maps.app.goo.gl/r3mXGrMZ57334NRu8';
 
 // Everything the home page needs, published content only (FR-001).
 async function loadHome() {
@@ -659,7 +662,17 @@ export default function Home() {
           <div>
             <SectionTitle title={t('home.visit')} />
             <ul className="contact-list">
-              <li><MapPin size={18} aria-hidden="true" /> <span>{tr(settings.address)}</span></li>
+              <li>
+                <MapPin size={18} aria-hidden="true" />
+                <a
+                  href={SCHOOL_MAP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-address-link"
+                >
+                  {tr(settings.address)}
+                </a>
+              </li>
               <li><Phone size={18} aria-hidden="true" /> <a href={`tel:${settings.phone}`}>{settings.phone}</a></li>
               <li><Mail size={18} aria-hidden="true" /> <a href={`mailto:${settings.email}`}>{settings.email}</a></li>
             </ul>

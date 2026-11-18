@@ -9,16 +9,16 @@
   },
   "logo": "/assets/school_logo.jpg",
   "address": {
-    "en": "Placeholder address – to be confirmed by the school",
-    "bn": "নমুনা ঠিকানা – বিদ্যালয় কর্তৃপক্ষ নিশ্চিত করবে"
+    "en": "Beltia, Modhupur Road, Jamalpur Sadar, Jamalpur - 2000, Bangladesh",
+    "bn": "বেলটিয়া, মধুপুর রোড, জামালপুর সদর, জামালপুর - ২০০০, বাংলাদেশ"
   },
-  "phone": "01700-000000",
-  "email": "info@example.edu.bd",
+  "phone": "01919-047760",
+  "email": "info@smscjp.com",
   "officeHours": {
-    "en": "Sun–Thu, 8:00 am – 3:00 pm",
-    "bn": "রবি–বৃহস্পতি, সকাল ৮:০০ – দুপুর ৩:০০"
+    "en": "Saturday–Thursday, 9:00 AM–4:00 PM",
+    "bn": "শনিবার–বৃহস্পতিবার, সকাল ৯:০০টা–বিকাল ৪:০০টা"
   },
-  "mapEmbedUrl": "",
+  "mapEmbedUrl": "https://www.google.com/maps?q=24.89072,89.94762&z=17&output=embed",
   "social": {
     "facebook": "https://facebook.com/",
     "youtube": "https://youtube.com/"
