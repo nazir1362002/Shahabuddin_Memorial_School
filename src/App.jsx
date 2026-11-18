@@ -6,6 +6,7 @@ import Home from './pages/public/Home.jsx';
 import About from './pages/public/About.jsx';
 import MissionVision from './pages/public/MissionVision.jsx';
 import HeadteacherMessage from './pages/public/HeadteacherMessage.jsx';
+import LeadershipMessage from './pages/public/LeadershipMessage.jsx';
 import Academics from './pages/public/Academics.jsx';
 import Teachers from './pages/public/Teachers.jsx';
 import Notices from './pages/public/Notices.jsx';
@@ -46,6 +47,10 @@ export default function App() {
         <Route path="about" element={<About />} />
         <Route path="about/mission-vision" element={<MissionVision />} />
         <Route path="about/headteacher-message" element={<HeadteacherMessage />} />
+        <Route
+          path="leadership/:memberId"
+          element={<LeadershipMessage />}
+        />
         <Route path="academics" element={<Academics />} />
         <Route path="academics/:sectionId" element={<Academics />} />
         <Route path="teachers" element={<Teachers />} />

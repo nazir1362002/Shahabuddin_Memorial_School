@@ -14,6 +14,7 @@ import {
   Award,
   Navigation
 } from 'lucide-react';
+import { LEADERSHIP_MEMBERS } from '../../data/leadership.js';
 import { api } from '../../api/client.js';
 import { useAsync } from '../../hooks/useAsync.js';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta.js';
@@ -264,6 +265,42 @@ function PerformanceChart({ records }) {
   );
 }
 
+function LeadershipCard({ member, tr }) {
+  if (!member) return null;
+
+  return (
+    <article className={`leadership-card leadership-card--${member.id}`}>
+      <div className="leadership-card__photo-wrap">
+        <img
+          src={member.photo}
+          alt={tr(member.name)}
+          className="leadership-card__photo"
+          loading="lazy"
+        />
+      </div>
+
+      <div className="leadership-card__content">
+        <span className="leadership-card__designation">
+          {tr(member.designation)}
+        </span>
+
+        <h3 className="leadership-card__name">
+          {tr(member.name)}
+        </h3>
+
+        <Link
+          to={`/leadership/${member.id}`}
+          className="leadership-card__read-more"
+        >
+          {tr({ en: 'Read More', bn: 'বিস্তারিত পড়ুন' })}
+          <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+    </article>
+  );
+}
+
+
 export default function Home() {
   const { t, tr, fmtNum, fmtDate } = useI18n();
   const { settings } = useSettings();
@@ -378,19 +415,61 @@ export default function Home() {
 
 
               {/* Headteacher's message */}
-              {message && (
-                <section className="section section--tint">
-                  <div className="container message">
-                    <img src="/assets/principal.jpg" alt="" className="message__photo" />
-                    <div>
-                      <SectionTitle title={tr(message.title)} />
-                      <p className="message__text">{paragraphs(tr(message.body)).slice(0, 2).join(' ')}</p>
-                      {message.author && <p className="message__author">{tr(message.author)}</p>}
-                      <Button to="/about/headteacher-message" variant="outline">{t('common.readMore')}</Button>
+
+              {/* Messages from Leadership */}
+              <section className="section leadership-section">
+                <div className="container">
+                  <SectionTitle title="Messages from Leadership" />
+
+                  <div className="leadership-hierarchy">
+
+                    {/* Level 1: Chairman */}
+                    <div className="leadership-level leadership-level--top">
+                      <LeadershipCard
+                        member={LEADERSHIP_MEMBERS.find(
+                          (member) => member.id === 'chairman'
+                        )}
+                        tr={tr}
+                      />
                     </div>
+
+                    {/* Level 2: Director and Guardian Selected Member */}
+                    <div className="leadership-level leadership-level--board">
+                      {LEADERSHIP_MEMBERS
+                        .filter((member) => member.group === 'board')
+                        .map((member) => (
+                          <LeadershipCard
+                            key={member.id}
+                            member={member}
+                            tr={tr}
+                          />
+                        ))}
+                    </div>
+
+                    {/* Level 3: Headmaster */}
+                    <div className="leadership-level leadership-level--management">
+                      <LeadershipCard
+                        member={LEADERSHIP_MEMBERS.find(
+                          (member) => member.id === 'headmaster'
+                        )}
+                        tr={tr}
+                      />
+                    </div>
+
+                    {/* Level 4: Assistant Headmaster */}
+                    <div className="leadership-level leadership-level--management">
+                      <LeadershipCard
+                        member={LEADERSHIP_MEMBERS.find(
+                          (member) => member.id === 'assistant-headmaster'
+                        )}
+                        tr={tr}
+                      />
+                    </div>
+
                   </div>
-                </section>
-              )}
+                </div>
+              </section>
+
               {/* Notice Board + Upcoming Events */}
               <section className="section home-updates">
                 <div className="container home-split">
@@ -637,17 +716,46 @@ export default function Home() {
 
 
               {/* Gallery strip */}
+
+              {/* Gallery strip */}
               {d.images.length > 0 && (
                 <section className="section">
                   <div className="container">
-                    <SectionTitle title={t('gallery.title')} linkTo="/gallery" linkLabel={t('common.viewAll')} />
-                    <ul className="photo-strip">
-                      {d.images.slice(0, 6).map((img) => (
-                        <li key={img.id}>
-                          <img src={img.src} alt={tr(img.caption)} loading="lazy" />
-                        </li>
-                      ))}
-                    </ul>
+                    <SectionTitle
+                      title={t('gallery.title')}
+                      linkTo="/gallery"
+                      linkLabel={t('common.viewAll')}
+                    />
+
+                    <div className="photo-strip" aria-label={t('gallery.title')}>
+                      <div className="photo-strip__track">
+                        {/* First set of images */}
+                        <ul className="photo-strip__group">
+                          {d.images.slice(0, 6).map((img) => (
+                            <li key={img.id}>
+                              <img
+                                src={img.src}
+                                alt={tr(img.caption)}
+                                loading="lazy"
+                              />
+                            </li>
+                          ))}
+                        </ul>
+
+                        {/* Duplicate set for seamless movement */}
+                        <ul className="photo-strip__group" aria-hidden="true">
+                          {d.images.slice(0, 6).map((img) => (
+                            <li key={`duplicate-${img.id}`}>
+                              <img
+                                src={img.src}
+                                alt=""
+                                loading="lazy"
+                              />
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
                   </div>
                 </section>
               )}
