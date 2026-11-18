@@ -1,4 +1,4 @@
-import { LayoutDashboard, Bell, Users, Newspaper, Image as ImageIcon, BookOpen, Inbox, FileText, Download, Languages, Settings, ScrollText, ShieldCheck } from 'lucide-react';
+import { LayoutDashboard, Bell, Users, Newspaper, Image as ImageIcon, BookOpen, Inbox, FileText, Download, Languages, Settings, ScrollText, ShieldCheck, BarChart3 } from 'lucide-react';
 
 /**
  * Admin modules: one entry per sidebar item / route.
@@ -13,6 +13,13 @@ export const ADMIN_MODULES = [
   { key: 'notices', path: '/admin/notices', label: 'Notices', icon: Bell, group: 'content', fr: 'FR-024, FR-035' },
   { key: 'news', path: '/admin/news', label: 'News & Events', icon: Newspaper, group: 'content', fr: 'FR-026, FR-035' },
   { key: 'teachers', path: '/admin/teachers', label: 'Teachers & Staff', icon: Users, group: 'content', fr: 'FR-025' },
+  {
+    key: 'statistics',
+    path: '/admin/statistics',
+    label: 'School Statistics',
+    icon: BarChart3,
+    group: 'content', fr: 'FR-036'
+  },
   { key: 'gallery', path: '/admin/gallery', label: 'Gallery', icon: ImageIcon, group: 'content', fr: 'FR-027' },
   { key: 'academics', path: '/admin/academics', label: 'Academic Info', icon: BookOpen, group: 'content', fr: 'FR-028' },
   { key: 'content', path: '/admin/bilingual-content', label: 'Bilingual Content', icon: Languages, group: 'content', fr: 'FR-032' },

@@ -84,6 +84,9 @@
     "ourFacilities": "OUR FACILITIES",
     "facilitiesHeading": "Everything Students Need to Learn and Grow",
     "facilitiesDescription": "We aim to provide a supportive learning environment with facilities that encourage academic development, creativity and physical activities.",
+    "schoolStatistics": "School Achievements & Statistics",
+    "schoolStatisticsDescription": "A snapshot of our school's achievements and academic progress.",
+    "academicPerformance": "Academic Performance",
     "quick": {
       "notices": "Notices",
       "noticesHint": "Latest announcements",
@@ -96,7 +99,7 @@
     }
   },
   "about": {
-    "metaDescription": "The history and background of Shahabuddin Memorial School and Colle.",
+    "metaDescription": "The history and background of Shahabuddin Memorial School and College.",
     "mvDescription": "The mission and vision of Shahabuddin Memorial School and College.",
     "messageDescription": "A message from the Headteacher of Shahabuddin Memorial School and College."
   },
@@ -114,7 +117,7 @@
   },
   "notices": {
     "title": "Notice board",
-    "metaDescription": "Official notices from Shahabuddin Memorial School.",
+    "metaDescription": "Official notices from Shahabuddin Memorial School and College.",
     "searchPlaceholder": "Search notices",
     "category": "Category",
     "date": "Date",
@@ -127,13 +130,13 @@
   },
   "news": {
     "title": "News & events",
-    "metaDescription": "News and upcoming events at Shahabuddin Memorial School.",
+    "metaDescription": "News and upcoming events at Shahabuddin Memorial School and College.",
     "news": "News",
     "event": "Event"
   },
   "gallery": {
     "title": "Photo gallery",
-    "metaDescription": "Photo albums from Shahabuddin Memorial School.",
+    "metaDescription": "Photo albums from Shahabuddin Memorial School and College.",
     "categories": "Album categories",
     "photos": "{count} photos",
     "cat": {

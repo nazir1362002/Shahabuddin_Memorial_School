@@ -2729,3 +2729,283 @@ upcoming {
     animation: none;
   }
 }
+
+/*Performace And Achievements section*/
+/* School statistics */
+.school-statistics {
+  background: #f6f9f7;
+}
+
+.achievement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.achievement-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 120px;
+  padding: 22px;
+  background: rgb(32, 84, 149);
+  border: 1px solid #e5ece7;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(20, 60, 40, 0.04);
+}
+
+.achievement-card__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  color: var(--color-primary);
+  background: #e8f3ed;
+  border-radius: 12px;
+}
+
+.achievement-card__content h3 {
+  margin: 0 0 6px;
+  color: #d9dddb;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.achievement-card__value {
+  margin: 0;
+  color: #f3f9f6;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+/* Academic performance */
+.performance-section {
+  margin-top: 64px;
+}
+
+.performance-section__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.performance-section__eyebrow {
+  color: #0f3c5c;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.performance-section__heading h2 {
+  margin: 6px 0 0;
+  font-size: 28px;
+}
+
+.performance-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 5px;
+  background: #e9efeb;
+  border-radius: 9px;
+}
+
+.performance-tabs button {
+  min-width: 76px;
+  padding: 10px 18px;
+  color: rgb(38, 128, 238);
+  ;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.performance-tabs button.is-active {
+  color: #fff;
+  background: rgb(67, 138, 223);
+  ;
+}
+
+.performance-card {
+  padding: 26px;
+  background: #fff;
+  border: 1px solid #e5ece7;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(20, 60, 40, 0.04);
+}
+
+.performance-card__title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.performance-card__title h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.performance-card__title span {
+  color: #758078;
+  font-size: 13px;
+}
+
+.performance-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.performance-chart__legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #52645a;
+  font-size: 13px;
+}
+
+.performance-chart__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.performance-chart__dot--total,
+.performance-chart__bar--total {
+  background: #246bba;
+}
+
+.performance-chart__dot--passed,
+.performance-chart__bar--passed {
+  background: #20a477;
+}
+
+.performance-chart__dot--gpa5,
+.performance-chart__bar--gpa5 {
+  background: #e7a23b;
+}
+
+.performance-chart__plot {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-around;
+  gap: 12px;
+  min-height: 260px;
+  padding: 15px 10px 0;
+  border-bottom: 1px solid #dfe7e2;
+}
+
+.performance-chart__group {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  max-width: 130px;
+}
+
+.performance-chart__bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 7px;
+  height: 220px;
+}
+
+.performance-chart__bar-wrap {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  min-width: 0;
+}
+
+.performance-chart__value {
+  margin-bottom: 5px;
+  color: #53645a;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.performance-chart__bar {
+  width: 100%;
+  max-width: 28px;
+  min-height: 0;
+  border-radius: 5px 5px 0 0;
+  transition: height 0.3s ease;
+}
+
+.performance-chart__year {
+  padding: 12px 0;
+  color: #53645a;
+  font-size: 13px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .achievement-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .achievement-card {
+    gap: 10px;
+    min-height: 100px;
+    padding: 14px;
+  }
+
+  .achievement-card__icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .achievement-card__value {
+    font-size: 22px;
+  }
+
+  .performance-section__heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .performance-card {
+    padding: 16px 10px;
+  }
+
+  .performance-chart__plot {
+    gap: 5px;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .performance-chart__bars {
+    gap: 3px;
+  }
+
+  .performance-chart__value {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 420px) {
+  .achievement-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .performance-card__title {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

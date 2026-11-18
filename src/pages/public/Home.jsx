@@ -7,7 +7,11 @@ import {
   FlaskConical,
   BookOpen,
   ArrowLeft,
-  ArrowRight
+  ArrowRight,
+  Users,
+  CheckCircle2,
+  UserRound,
+  Award,
 } from 'lucide-react';
 import { api } from '../../api/client.js';
 import { useAsync } from '../../hooks/useAsync.js';
@@ -27,7 +31,7 @@ import { AsyncView } from '../../components/ui/StateBlock.jsx';
 // Everything the home page needs, published content only (FR-001).
 async function loadHome() {
   const published = { publicOnly: true };
-  const [notices, categories, news, events, pages, images, sections, classes, teachers] = await Promise.all([
+  const [notices, categories, news, events, pages, images, sections, classes, teachers, achievements, academicPerformance] = await Promise.all([
     api.list('notices', published),
     api.list('noticeCategories'),
     api.list('news', published),
@@ -37,6 +41,8 @@ async function loadHome() {
     api.list('academicSections', published),
     api.list('classes'),
     api.list('teachers', published),
+    api.list('achievements', published),
+    api.list('academicPerformance', published),
   ]);
   const sectionIds = new Set(sections.map((s) => s.id));
   return {
@@ -49,6 +55,10 @@ async function loadHome() {
     sectionCount: sections.length,
     classCount: classes.filter((c) => sectionIds.has(c.sectionId)).length,
     teacherCount: teachers.length,
+    achievements: achievements.sort((a, b) => a.sortOrder - b.sortOrder),
+    academicPerformance: academicPerformance.sort(
+      (a, b) => a.year - b.year
+    ),
   };
 }
 
@@ -181,13 +191,82 @@ function SchoolImageSlider({ images, tr }) {
     </div>
   );
 }
+const ACHIEVEMENT_ICONS = {
+  users: Users,
+  'check-circle': CheckCircle2,
+  'graduation-cap': GraduationCap,
+  trophy: Trophy,
+  'user-round': UserRound,
+  award: Award,
+};
+//Code For Charts
+function PerformanceChart({ records }) {
+  const years = [...records].sort((a, b) => a.year - b.year);
 
+  const maxValue = Math.max(
+    1,
+    ...years.map((item) => item.totalStudents)
+  );
+
+  const series = [
+    { key: 'totalStudents', label: 'Total Students', className: 'total' },
+    { key: 'passedStudents', label: 'Passed Students', className: 'passed' },
+    { key: 'gpa5Students', label: 'GPA-5 Students', className: 'gpa5' },
+  ];
+
+  return (
+    <div className="performance-chart">
+      <div className="performance-chart__legend">
+        {series.map((item) => (
+          <span key={item.key}>
+            <i className={`performance-chart__dot performance-chart__dot--${item.className}`} />
+            {item.label}
+          </span>
+        ))}
+      </div>
+
+      <div className="performance-chart__plot">
+        {years.map((record) => (
+          <div className="performance-chart__group" key={record.id}>
+            <div className="performance-chart__bars">
+              {series.map((item) => {
+                const value = Number(record[item.key]) || 0;
+                const height = value > 0
+                  ? Math.max(3, (value / maxValue) * 100)
+                  : 0;
+
+                return (
+                  <div className="performance-chart__bar-wrap" key={item.key}>
+                    <span className="performance-chart__value">
+                      {value}
+                    </span>
+                    <div
+                      className={`performance-chart__bar performance-chart__bar--${item.className}`}
+                      style={{ height: `${height}%` }}
+                      title={`${item.label}: ${value}`}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+            <span className="performance-chart__year">{record.year}</span>
+          </div>
+        ))}
+      </div>
+
+      {years.length === 0 && (
+        <p className="muted">No published performance records available.</p>
+      )}
+    </div>
+  );
+}
 
 export default function Home() {
   const { t, tr, fmtNum, fmtDate } = useI18n();
   const { settings } = useSettings();
   const state = useAsync(loadHome, []);
   const [feedTab, setFeedTab] = useState('all');
+  const [performanceTab, setPerformanceTab] = useState('SSC');
 
   useDocumentMeta(tr(settings.schoolName), t('home.metaDescription'));
 
@@ -467,6 +546,92 @@ export default function Home() {
                   )}
                 </div>
               </section>
+              {/* Performance  and Achievements */}
+              {data && (
+                <section className="section school-statistics">
+                  <div className="container">
+                    <SectionTitle
+                      title={t('home.schoolStatistics')}
+                      subtitle={t('home.schoolStatisticsDescription')}
+                    />
+
+                    {/* Overall school statistics */}
+                    <div className="achievement-grid">
+                      {data.achievements
+                        .filter((item) => item.status === 'PUBLISHED')
+                        .map((item) => {
+                          const Icon = ACHIEVEMENT_ICONS[item.icon] || Award;
+
+                          return (
+                            <article className="achievement-card" key={item.id}>
+                              <div className="achievement-card__icon">
+                                <Icon size={25} aria-hidden="true" />
+                              </div>
+
+                              <div className="achievement-card__content">
+                                <h3>{tr(item.title)}</h3>
+                                <p className="achievement-card__value">
+                                  {fmtNum(item.value)}
+                                  {item.suffix || ''}
+                                </p>
+                              </div>
+                            </article>
+                          );
+                        })}
+                    </div>
+
+                    {/* SSC and HSC performance */}
+                    <div className="performance-section">
+                      <div className="performance-section__heading">
+                        <div>
+                          <span className="performance-section__eyebrow">
+                            {t('home.academicPerformance')}
+                          </span>
+                          <h2>{t('home.academicPerformance')}</h2>
+                        </div>
+
+                        <div className="performance-tabs">
+                          <button
+                            type="button"
+                            className={performanceTab === 'SSC' ? 'is-active' : ''}
+                            onClick={() => setPerformanceTab('SSC')}
+                            aria-pressed={performanceTab === 'SSC'}
+                          >
+                            SSC
+                          </button>
+
+                          <button
+                            type="button"
+                            className={performanceTab === 'HSC' ? 'is-active' : ''}
+                            onClick={() => setPerformanceTab('HSC')}
+                            aria-pressed={performanceTab === 'HSC'}
+                          >
+                            HSC
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="performance-card">
+                        <div className="performance-card__title">
+                          <h3>
+                            {performanceTab} Examination Results
+                          </h3>
+                          <span>Yearly Performance</span>
+                        </div>
+
+                        <PerformanceChart
+                          records={data.academicPerformance.filter(
+                            (item) =>
+                              item.exam === performanceTab &&
+                              item.status === 'PUBLISHED'
+                          )}
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </section>
+              )}
+
 
               {/* Gallery strip */}
               {d.images.length > 0 && (

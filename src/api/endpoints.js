@@ -12,6 +12,8 @@ export const ENDPOINTS = {
   subjects: '/subjects',
   news: '/news',
   events: '/events',
+  achievements: '/achievements',
+  academicPerformance: '/academic-performance',
   galleryAlbums: '/gallery/albums',
   galleryImages: '/gallery/images',
   documents: '/documents', // ?kind=result|resource&year=&exam=&classId=

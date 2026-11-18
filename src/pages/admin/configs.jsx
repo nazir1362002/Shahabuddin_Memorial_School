@@ -105,6 +105,77 @@ export const eventConfig = {
     { name: 'image', label: 'Cover image', type: 'file', accept: IMAGE_TYPES, maxMB: 2 },
   ],
 };
+/*Academic Performance and Achievements (FR-029) */
+export const achievementConfig = {
+  id: 'achievements',
+  entity: 'achievements',
+  singular: 'Achievement',
+  plural: 'School Achievements',
+  fr: 'School Statistics',
+  searchKeys: ['title'],
+  columns: [
+    {
+      key: 'title',
+      header: 'Title',
+      render: (r, { tr }) => tr(r.title),
+    },
+    { key: 'value', header: 'Value' },
+    { key: 'suffix', header: 'Suffix' },
+    { key: 'sortOrder', header: 'Display Order' },
+  ],
+  fields: [
+    { name: 'title', label: 'Title', bilingual: true, required: true },
+    { name: 'value', label: 'Value', type: 'number', required: true },
+    { name: 'suffix', label: 'Suffix', hint: 'Examples: + or %' },
+    {
+      name: 'icon',
+      label: 'Icon',
+      type: 'select',
+      required: true,
+      options: [
+        { value: 'users', label: 'Users' },
+        { value: 'check-circle', label: 'Check Circle' },
+        { value: 'graduation-cap', label: 'Graduation Cap' },
+        { value: 'trophy', label: 'Trophy' },
+        { value: 'user-round', label: 'User' },
+        { value: 'award', label: 'Award' },
+      ],
+    },
+    { name: 'sortOrder', label: 'Display Order', type: 'number', required: true },
+  ],
+};
+
+export const academicPerformanceConfig = {
+  id: 'academicPerformance',
+  entity: 'academicPerformance',
+  singular: 'Academic Performance Record',
+  plural: 'Academic Performance',
+  fr: 'School Statistics',
+  searchKeys: ['year', 'exam'],
+  columns: [
+    { key: 'year', header: 'Year' },
+    { key: 'exam', header: 'Examination' },
+    { key: 'totalStudents', header: 'Total Students' },
+    { key: 'passedStudents', header: 'Passed Students' },
+    { key: 'gpa5Students', header: 'GPA-5 Students' },
+  ],
+  fields: [
+    { name: 'year', label: 'Year', type: 'number', required: true },
+    {
+      name: 'exam',
+      label: 'Examination',
+      type: 'select',
+      required: true,
+      options: [
+        { value: 'SSC', label: 'SSC' },
+        { value: 'HSC', label: 'HSC' },
+      ],
+    },
+    { name: 'totalStudents', label: 'Total Students', type: 'number', required: true },
+    { name: 'passedStudents', label: 'Passed Students', type: 'number', required: true },
+    { name: 'gpa5Students', label: 'GPA-5 Students', type: 'number', required: true },
+  ],
+};
 
 /* ---------- GalleryAlbum and GalleryImage (FR-027) ---------- */
 export const albumConfig = {

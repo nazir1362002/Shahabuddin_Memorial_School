@@ -12,6 +12,7 @@ import Notices from './pages/public/Notices.jsx';
 import NoticeDetail from './pages/public/NoticeDetail.jsx';
 import NewsEvents from './pages/public/NewsEvents.jsx';
 import NewsDetail from './pages/public/NewsDetail.jsx';
+import SchoolStatisticsManager from './pages/admin/SchoolStatisticsManager.jsx';
 import Gallery from './pages/public/Gallery.jsx';
 import GalleryAlbum from './pages/public/GalleryAlbum.jsx';
 import Admission from './pages/public/Admission.jsx';
@@ -52,6 +53,7 @@ export default function App() {
         <Route path="notices/:id" element={<NoticeDetail />} />
         <Route path="news" element={<NewsEvents />} />
         <Route path="news/:kind/:id" element={<NewsDetail />} />
+
         <Route path="gallery" element={<Gallery />} />
         <Route path="gallery/:albumId" element={<GalleryAlbum />} />
         <Route path="admission" element={<Admission />} />
@@ -67,6 +69,8 @@ export default function App() {
         <Route path="notices" element={<NoticesManager />} />
         <Route path="news" element={<NewsEventsManager />} />
         <Route path="teachers" element={<TeachersManager />} />
+        <Route path="statistics" element={<SchoolStatisticsManager />} />
+
         <Route path="gallery" element={<GalleryManager />} />
         <Route path="academics" element={<AcademicManager />} />
         <Route path="bilingual-content" element={<BilingualContentManager />} />

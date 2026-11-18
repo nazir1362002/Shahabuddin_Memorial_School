@@ -1,0 +1,92 @@
+[
+    {
+        "id": "result-01",
+        "year": 2022,
+        "exam": "SSC",
+        "totalStudents": 250,
+        "passedStudents": 220,
+        "gpa5Students": 35,
+        "status": "PUBLISHED"
+    },
+    {
+        "id": "result-02",
+        "year": 2023,
+        "exam": "SSC",
+        "totalStudents": 270,
+        "passedStudents": 245,
+        "gpa5Students": 42,
+        "status": "PUBLISHED"
+    },
+    {
+        "id": "result-03",
+        "year": 2024,
+        "exam": "SSC",
+        "totalStudents": 280,
+        "passedStudents": 260,
+        "gpa5Students": 48,
+        "status": "PUBLISHED"
+    },
+    {
+        "id": "result-04",
+        "year": 2025,
+        "exam": "SSC",
+        "totalStudents": 290,
+        "passedStudents": 275,
+        "gpa5Students": 55,
+        "status": "PUBLISHED"
+    },
+    {
+        "id": "result-05",
+        "year": 2026,
+        "exam": "SSC",
+        "totalStudents": 300,
+        "passedStudents": 285,
+        "gpa5Students": 62,
+        "status": "PUBLISHED"
+    },
+    {
+        "id": "result-06",
+        "year": 2022,
+        "exam": "HSC",
+        "totalStudents": 180,
+        "passedStudents": 155,
+        "gpa5Students": 25,
+        "status": "PUBLISHED"
+    },
+    {
+        "id": "result-07",
+        "year": 2023,
+        "exam": "HSC",
+        "totalStudents": 190,
+        "passedStudents": 170,
+        "gpa5Students": 32,
+        "status": "PUBLISHED"
+    },
+    {
+        "id": "result-08",
+        "year": 2024,
+        "exam": "HSC",
+        "totalStudents": 200,
+        "passedStudents": 185,
+        "gpa5Students": 40,
+        "status": "PUBLISHED"
+    },
+    {
+        "id": "result-09",
+        "year": 2025,
+        "exam": "HSC",
+        "totalStudents": 210,
+        "passedStudents": 195,
+        "gpa5Students": 45,
+        "status": "PUBLISHED"
+    },
+    {
+        "id": "result-10",
+        "year": 2026,
+        "exam": "HSC",
+        "totalStudents": 220,
+        "passedStudents": 205,
+        "gpa5Students": 52,
+        "status": "PUBLISHED"
+    }
+]

@@ -14,6 +14,8 @@ import teachers from '../mock/teachers.json';
 import academics from '../mock/academics.json';
 import news from '../mock/news.json';
 import events from '../mock/events.json';
+import achievements from '../mock/achievements.json';
+import academicPerformance from '../mock/academicPerformance.json';
 import gallery from '../mock/gallery.json';
 import documents from '../mock/documents.json';
 import enquiries from '../mock/enquiries.json';
@@ -33,6 +35,8 @@ const db = {
   subjects: clone(academics.subjects),
   news: clone(news),
   events: clone(events),
+  achievements: clone(achievements),
+  academicPerformance: clone(academicPerformance),
   galleryAlbums: clone(gallery.albums),
   galleryImages: clone(gallery.images),
   documents: clone(documents),
@@ -51,6 +55,8 @@ const ENTITY_LABEL = {
   teachers: 'Teacher',
   news: 'News',
   events: 'Event',
+  achievements: 'SchoolAchievement',
+  academicPerformance: 'AcademicPerformance',
   galleryAlbums: 'GalleryAlbum',
   galleryImages: 'GalleryImage',
   documents: 'Document',
