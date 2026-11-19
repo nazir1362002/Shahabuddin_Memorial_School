@@ -1,42 +1,90 @@
 [
   {
     "id": "ev-001",
-    "title": { "en": "Victory Day Celebration", "bn": "বিজয় দিবস উদযাপন" },
-    "summary": { "en": "Parade and cultural programme at the school ground.", "bn": "বিদ্যালয় মাঠে কুচকাওয়াজ ও সাংস্কৃতিক অনুষ্ঠান।" },
-    "body": { "en": "Parade and cultural programme at the school ground.\n\nPlaceholder event text.", "bn": "বিদ্যালয় মাঠে কুচকাওয়াজ ও সাংস্কৃতিক অনুষ্ঠান।\n\nনমুনা অনুষ্ঠানের লেখা।" },
-    "image": "/assets/placeholder.jpg",
+    "title": {
+      "en": "Victory Day Celebration",
+      "bn": "বিজয় দিবস উদযাপন"
+    },
+    "summary": {
+      "en": "Parade and cultural programme at the school ground.",
+      "bn": "বিদ্যালয় মাঠে কুচকাওয়াজ ও সাংস্কৃতিক অনুষ্ঠান।"
+    },
+    "body": {
+      "en": "Parade and cultural programme at the school ground.\n\nPlaceholder event text.",
+      "bn": "বিদ্যালয় মাঠে কুচকাওয়াজ ও সাংস্কৃতিক অনুষ্ঠান।\n\nনমুনা অনুষ্ঠানের লেখা।"
+    },
+    "image": "/assets/Anual_images.jpeg",
     "eventDate": "2026-12-16",
-    "location": { "en": "School ground", "bn": "বিদ্যালয় মাঠ" },
+    "location": {
+      "en": "School ground",
+      "bn": "বিদ্যালয় মাঠ"
+    },
     "status": "PUBLISHED"
   },
   {
     "id": "ev-002",
-    "title": { "en": "Annual Sports Day", "bn": "বার্ষিক ক্রীড়া দিবস" },
-    "summary": { "en": "Track and field events for all classes.", "bn": "সকল শ্রেণির জন্য ট্র্যাক ও মাঠের খেলা।" },
-    "body": { "en": "Track and field events for all classes.\n\nPlaceholder event text.", "bn": "সকল শ্রেণির জন্য ট্র্যাক ও মাঠের খেলা।\n\nনমুনা অনুষ্ঠানের লেখা।" },
-    "image": "/assets/placeholder.jpg",
+    "title": {
+      "en": "Annual Sports Day",
+      "bn": "বার্ষিক ক্রীড়া দিবস"
+    },
+    "summary": {
+      "en": "Track and field events for all classes.",
+      "bn": "সকল শ্রেণির জন্য ট্র্যাক ও মাঠের খেলা।"
+    },
+    "body": {
+      "en": "Track and field events for all classes.\n\nPlaceholder event text.",
+      "bn": "সকল শ্রেণির জন্য ট্র্যাক ও মাঠের খেলা।\n\nনমুনা অনুষ্ঠানের লেখা।"
+    },
+    "image": "/assets/cultural_program.jpg",
     "eventDate": "2026-12-05",
-    "location": { "en": "School ground", "bn": "বিদ্যালয় মাঠ" },
+    "location": {
+      "en": "School ground",
+      "bn": "বিদ্যালয় মাঠ"
+    },
     "status": "PUBLISHED"
   },
   {
     "id": "ev-003",
-    "title": { "en": "Annual Examination Begins", "bn": "বার্ষিক পরীক্ষা শুরু" },
-    "summary": { "en": "Annual examinations start for Classes 1–10.", "bn": "প্রথম থেকে দশম শ্রেণির বার্ষিক পরীক্ষা শুরু।" },
-    "body": { "en": "Annual examinations start for Classes 1–10.\n\nPlaceholder event text.", "bn": "প্রথম থেকে দশম শ্রেণির বার্ষিক পরীক্ষা শুরু।\n\nনমুনা অনুষ্ঠানের লেখা।" },
-    "image": "/assets/placeholder.jpg",
+    "title": {
+      "en": "Annual Examination Begins",
+      "bn": "বার্ষিক পরীক্ষা শুরু"
+    },
+    "summary": {
+      "en": "Annual examinations start for Classes 1–10.",
+      "bn": "প্রথম থেকে দশম শ্রেণির বার্ষিক পরীক্ষা শুরু।"
+    },
+    "body": {
+      "en": "Annual examinations start for Classes 1–10.\n\nPlaceholder event text.",
+      "bn": "প্রথম থেকে দশম শ্রেণির বার্ষিক পরীক্ষা শুরু।\n\nনমুনা অনুষ্ঠানের লেখা।"
+    },
+    "image": "/assets/science_fair.jpeg",
     "eventDate": "2026-11-24",
-    "location": { "en": "Classrooms", "bn": "শ্রেণিকক্ষ" },
+    "location": {
+      "en": "Classrooms",
+      "bn": "শ্রেণিকক্ষ"
+    },
     "status": "PUBLISHED"
   },
   {
     "id": "ev-004",
-    "title": { "en": "Cultural Evening (Draft)", "bn": "সাংস্কৃতিক সন্ধ্যা (খসড়া)" },
-    "summary": { "en": "Draft event.", "bn": "খসড়া অনুষ্ঠান।" },
-    "body": { "en": "Draft event.", "bn": "খসড়া অনুষ্ঠান।" },
+    "title": {
+      "en": "Cultural Evening (Draft)",
+      "bn": "সাংস্কৃতিক সন্ধ্যা (খসড়া)"
+    },
+    "summary": {
+      "en": "Draft event.",
+      "bn": "খসড়া অনুষ্ঠান।"
+    },
+    "body": {
+      "en": "Draft event.",
+      "bn": "খসড়া অনুষ্ঠান।"
+    },
     "image": "/assets/placeholder.jpg",
     "eventDate": "2027-01-15",
-    "location": { "en": "Auditorium", "bn": "অডিটোরিয়াম" },
+    "location": {
+      "en": "Auditorium",
+      "bn": "অডিটোরিয়াম"
+    },
     "status": "DRAFT"
   }
 ]

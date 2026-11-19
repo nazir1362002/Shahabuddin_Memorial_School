@@ -1,45 +1,90 @@
 [
   {
     "id": "nw-001",
-    "title": { "en": "Students Win District Science Fair", "bn": "জেলা বিজ্ঞান মেলায় শিক্ষার্থীদের সাফল্য" },
-    "summary": { "en": "Our students took top places at the district science fair.", "bn": "জেলা বিজ্ঞান মেলায় আমাদের শিক্ষার্থীরা শীর্ষ স্থান অর্জন করেছে।" },
-    "body": { "en": "Our students took top places at the district science fair.\n\nPlaceholder article text.", "bn": "জেলা বিজ্ঞান মেলায় আমাদের শিক্ষার্থীরা শীর্ষ স্থান অর্জন করেছে।\n\nনমুনা সংবাদ লেখা।" },
-    "image": "/assets/placeholder.jpg",
+    "title": {
+      "en": "Students Win District Science Fair",
+      "bn": "জেলা বিজ্ঞান মেলায় শিক্ষার্থীদের সাফল্য"
+    },
+    "summary": {
+      "en": "Our students took top places at the district science fair.",
+      "bn": "জেলা বিজ্ঞান মেলায় আমাদের শিক্ষার্থীরা শীর্ষ স্থান অর্জন করেছে।"
+    },
+    "body": {
+      "en": "Our students took top places at the district science fair.\n\nPlaceholder article text.",
+      "bn": "জেলা বিজ্ঞান মেলায় আমাদের শিক্ষার্থীরা শীর্ষ স্থান অর্জন করেছে।\n\nনমুনা সংবাদ লেখা।"
+    },
+    "image": "/assets/Anual_images.jpeg",
     "date": "2026-11-06",
     "status": "PUBLISHED"
   },
   {
     "id": "nw-002",
-    "title": { "en": "New Library Corner Opened", "bn": "নতুন পাঠ কর্নার উদ্বোধন" },
-    "summary": { "en": "A reading corner with over 500 books is now open to students.", "bn": "শিক্ষার্থীদের জন্য নতুন পাঠ কর্নার চালু হয়েছে।" },
-    "body": { "en": "A reading corner is now open to students.\n\nPlaceholder article text.", "bn": "শিক্ষার্থীদের জন্য পাঠ কর্নার চালু হয়েছে।\n\nনমুনা সংবাদ লেখা।" },
-    "image": "/assets/placeholder.jpg",
+    "title": {
+      "en": "New Library Corner Opened",
+      "bn": "নতুন পাঠ কর্নার উদ্বোধন"
+    },
+    "summary": {
+      "en": "A reading corner with over 500 books is now open to students.",
+      "bn": "শিক্ষার্থীদের জন্য নতুন পাঠ কর্নার চালু হয়েছে।"
+    },
+    "body": {
+      "en": "A reading corner is now open to students.\n\nPlaceholder article text.",
+      "bn": "শিক্ষার্থীদের জন্য পাঠ কর্নার চালু হয়েছে।\n\nনমুনা সংবাদ লেখা।"
+    },
+    "image": "/assets/cultural_program.jpg",
     "date": "2026-10-25",
     "status": "PUBLISHED"
   },
   {
     "id": "nw-003",
-    "title": { "en": "Inter-class Debate Competition", "bn": "আন্তঃশ্রেণি বিতর্ক প্রতিযোগিতা" },
-    "summary": { "en": "Classes 8–10 competed in a Bangla and English debate.", "bn": "অষ্টম থেকে দশম শ্রেণি বাংলা ও ইংরেজি বিতর্কে অংশ নিয়েছে।" },
-    "body": { "en": "Classes 8–10 competed in a debate.\n\nPlaceholder article text.", "bn": "অষ্টম থেকে দশম শ্রেণি বিতর্কে অংশ নিয়েছে।\n\nনমুনা সংবাদ লেখা।" },
-    "image": "/assets/placeholder.jpg",
+    "title": {
+      "en": "Inter-class Debate Competition",
+      "bn": "আন্তঃশ্রেণি বিতর্ক প্রতিযোগিতা"
+    },
+    "summary": {
+      "en": "Classes 8–10 competed in a Bangla and English debate.",
+      "bn": "অষ্টম থেকে দশম শ্রেণি বাংলা ও ইংরেজি বিতর্কে অংশ নিয়েছে।"
+    },
+    "body": {
+      "en": "Classes 8–10 competed in a debate.\n\nPlaceholder article text.",
+      "bn": "অষ্টম থেকে দশম শ্রেণি বিতর্কে অংশ নিয়েছে।\n\nনমুনা সংবাদ লেখা।"
+    },
+    "image": "/assets/science_fair.jpeg",
     "date": "2026-10-10",
     "status": "PUBLISHED"
   },
   {
     "id": "nw-004",
-    "title": { "en": "Tree Plantation Drive", "bn": "বৃক্ষরোপণ কর্মসূচি" },
-    "summary": { "en": "Students planted saplings across the school grounds.", "bn": "শিক্ষার্থীরা বিদ্যালয় প্রাঙ্গণে চারা রোপণ করেছে।" },
-    "body": { "en": "Students planted saplings.\n\nPlaceholder article text.", "bn": "শিক্ষার্থীরা চারা রোপণ করেছে।\n\nনমুনা সংবাদ লেখা।" },
+    "title": {
+      "en": "Tree Plantation Drive",
+      "bn": "বৃক্ষরোপণ কর্মসূচি"
+    },
+    "summary": {
+      "en": "Students planted saplings across the school grounds.",
+      "bn": "শিক্ষার্থীরা বিদ্যালয় প্রাঙ্গণে চারা রোপণ করেছে।"
+    },
+    "body": {
+      "en": "Students planted saplings.\n\nPlaceholder article text.",
+      "bn": "শিক্ষার্থীরা চারা রোপণ করেছে।\n\nনমুনা সংবাদ লেখা।"
+    },
     "image": "/assets/placeholder.jpg",
     "date": "2026-09-18",
     "status": "PUBLISHED"
   },
   {
     "id": "nw-005",
-    "title": { "en": "Result Ceremony Highlights (Draft)", "bn": "ফলাফল অনুষ্ঠানের চুম্বক অংশ (খসড়া)" },
-    "summary": { "en": "Draft article.", "bn": "খসড়া সংবাদ।" },
-    "body": { "en": "Draft article.", "bn": "খসড়া সংবাদ।" },
+    "title": {
+      "en": "Result Ceremony Highlights (Draft)",
+      "bn": "ফলাফল অনুষ্ঠানের চুম্বক অংশ (খসড়া)"
+    },
+    "summary": {
+      "en": "Draft article.",
+      "bn": "খসড়া সংবাদ।"
+    },
+    "body": {
+      "en": "Draft article.",
+      "bn": "খসড়া সংবাদ।"
+    },
     "image": "/assets/placeholder.jpg",
     "date": "2026-11-11",
     "status": "DRAFT"
