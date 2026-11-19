@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, Pencil, Trash2, Eye, EyeOff } from 'lucide-react';
+import { Plus, Pencil, Trash2, Eye, EyeOff, SlidersHorizontal } from 'lucide-react';
 import { api } from '../../api/client.js';
 import { useAsync } from '../../hooks/useAsync.js';
 import { useI18n } from '../../i18n/I18nContext.jsx';
@@ -40,6 +40,7 @@ export default function CrudManager({ config, hideHeader = false }) {
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState(false);
   const [toDelete, setToDelete] = useState(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const lookupEntities = [...new Set(fields.filter((f) => f.optionsFrom).map((f) => f.optionsFrom))];
 
@@ -259,23 +260,64 @@ export default function CrudManager({ config, hideHeader = false }) {
     <div>
       {!hideHeader && <AdminPageHeader title={plural} fr={fr} />}
 
+
       <div className="admin-toolbar">
-        <FormField label="Search" name="q" type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={`Search ${plural.toLowerCase()}…`} />
-        {hasStatus && (
+        <div className="admin-toolbar__search">
           <FormField
-            label="Status"
-            name="status"
-            type="select"
-            value={statusFilter === 'all' ? '' : statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value || 'all')}
-            options={[{ value: 'DRAFT', label: 'Draft' }, { value: 'PUBLISHED', label: 'Published' }]}
-            placeholder="All"
+            label="Search"
+            name="q"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={`Search ${plural.toLowerCase()}…`}
           />
-        )}
-        <Button icon={Plus} onClick={openCreate} className="admin-toolbar__new">
+        </div>
+
+        <Button
+          icon={SlidersHorizontal}
+          variant="outline"
+          onClick={() => setFiltersOpen((prev) => !prev)}
+        >
+          Filters
+        </Button>
+
+        <Button
+          icon={Plus}
+          onClick={openCreate}
+          className="admin-toolbar__new"
+        >
           New {singular}
         </Button>
       </div>
+
+      {filtersOpen && (
+        <div className="admin-filter-panel">
+          {hasStatus && (
+            <FormField
+              label="Status"
+              name="status"
+              type="select"
+              value={statusFilter === 'all' ? '' : statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value || 'all')}
+              options={[
+                { value: 'DRAFT', label: 'Draft' },
+                { value: 'PUBLISHED', label: 'Published' },
+              ]}
+              placeholder="All statuses"
+            />
+          )}
+
+          <Button
+            variant="ghost"
+            onClick={() => {
+              setStatusFilter('all');
+              setQuery('');
+            }}
+          >
+            Clear Filters
+          </Button>
+        </div>
+      )}
 
       <AsyncView
         state={state}
