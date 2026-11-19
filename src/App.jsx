@@ -9,6 +9,7 @@ import HeadteacherMessage from './pages/public/HeadteacherMessage.jsx';
 import LeadershipMessage from './pages/public/LeadershipMessage.jsx';
 import Academics from './pages/public/Academics.jsx';
 import Teachers from './pages/public/Teachers.jsx';
+import LeadershipManager from './pages/admin/LeadershipManager.jsx';
 import Notices from './pages/public/Notices.jsx';
 import NoticeDetail from './pages/public/NoticeDetail.jsx';
 import NewsEvents from './pages/public/NewsEvents.jsx';
@@ -47,10 +48,7 @@ export default function App() {
         <Route path="about" element={<About />} />
         <Route path="about/mission-vision" element={<MissionVision />} />
         <Route path="about/headteacher-message" element={<HeadteacherMessage />} />
-        <Route
-          path="leadership/:memberId"
-          element={<LeadershipMessage />}
-        />
+        <Route path="leadership/:id" element={<LeadershipMessage />} />
         <Route path="academics" element={<Academics />} />
         <Route path="academics/:sectionId" element={<Academics />} />
         <Route path="teachers" element={<Teachers />} />
@@ -74,6 +72,7 @@ export default function App() {
         <Route path="notices" element={<NoticesManager />} />
         <Route path="news" element={<NewsEventsManager />} />
         <Route path="teachers" element={<TeachersManager />} />
+        <Route path="leadership" element={<LeadershipManager />} />
         <Route path="statistics" element={<SchoolStatisticsManager />} />
 
         <Route path="gallery" element={<GalleryManager />} />

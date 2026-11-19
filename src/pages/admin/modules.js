@@ -14,6 +14,14 @@ export const ADMIN_MODULES = [
   { key: 'news', path: '/admin/news', label: 'News & Events', icon: Newspaper, group: 'content', fr: 'FR-026, FR-035' },
   { key: 'teachers', path: '/admin/teachers', label: 'Teachers & Staff', icon: Users, group: 'content', fr: 'FR-025' },
   {
+    key: 'leadership',
+    path: '/admin/leadership',
+    label: 'Leadership Management',
+    icon: Users,
+    group: 'content',
+    fr: 'Leadership',
+  },
+  {
     key: 'statistics',
     path: '/admin/statistics',
     label: 'School Statistics',

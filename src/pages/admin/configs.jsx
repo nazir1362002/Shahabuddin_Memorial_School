@@ -60,6 +60,107 @@ export const teacherConfig = {
     { name: 'photo', label: 'Photo', type: 'file', accept: IMAGE_TYPES, maxMB: 2 },
   ],
 };
+/* ---------- Leadership Member (FR-025) ---------- */
+
+export const leadershipConfig = {
+  id: 'leadershipMembers',
+  entity: 'leadershipMembers',
+  singular: 'Leadership Member',
+  plural: 'Leadership Management',
+  fr: 'Leadership',
+  searchKeys: ['name', 'designation'],
+  sortField: 'displayOrder',
+
+  defaults: () => ({
+    name: { en: '', bn: '' },
+    designation: { en: '', bn: '' },
+    message: { en: '', bn: '' },
+    photo: '/assets/placeholder.jpg',
+    hierarchyLevel: '1',
+    displayOrder: '1',
+  }),
+
+  columns: [
+    {
+      key: 'photo',
+      header: 'Photo',
+      render: (r, { tr }) => thumb(r.photo, tr(r.name)),
+    },
+    {
+      key: 'name',
+      header: 'Name',
+      render: (r, { tr }) => tr(r.name),
+    },
+    {
+      key: 'designation',
+      header: 'Designation',
+      render: (r, { tr }) => tr(r.designation),
+    },
+    {
+      key: 'hierarchyLevel',
+      header: 'Hierarchy Level',
+      render: (r) => `Level ${r.hierarchyLevel}`,
+    },
+    {
+      key: 'displayOrder',
+      header: 'Display Order',
+    },
+  ],
+
+  fields: [
+    {
+      name: 'name',
+      label: 'Member Name',
+      bilingual: true,
+      required: true,
+    },
+    {
+      name: 'designation',
+      label: 'Designation',
+      bilingual: true,
+      required: true,
+    },
+    {
+      name: 'photo',
+      label: 'Member Photo',
+      type: 'file',
+      accept: ['jpg', 'jpeg', 'png', 'webp'],
+      maxMB: 2,
+      required: true,
+    },
+    {
+      name: 'message',
+      label: 'Full Message',
+      bilingual: true,
+      type: 'textarea',
+      rows: 8,
+      required: true,
+    },
+    {
+      name: 'hierarchyLevel',
+      label: 'Hierarchy Level',
+      type: 'select',
+      required: true,
+      options: [
+        { value: '1', label: 'Level 1 - Chairman' },
+        { value: '2', label: 'Level 2 - Board Members' },
+        { value: '3', label: 'Level 3 - Headmaster' },
+        { value: '4', label: 'Level 4 - Assistant Headmaster' },
+      ],
+    },
+    {
+      name: 'displayOrder',
+      label: 'Display Order',
+      type: 'select',
+      required: true,
+      options: Array.from({ length: 10 }, (_, i) => ({
+        value: String(i + 1),
+        label: String(i + 1),
+      })),
+    },
+  ],
+};
+
 
 /* ---------- News and Event (FR-026, FR-035) ---------- */
 export const newsConfig = {

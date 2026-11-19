@@ -1,27 +1,62 @@
 
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { LEADERSHIP_MEMBERS } from '../../data/leadership.js';
+import { api } from '../../api/client.js';
 import { useI18n } from '../../i18n/I18nContext.jsx';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta.js';
 import PageBanner from '../../components/ui/PageBanner.jsx';
-import Button from '../../components/ui/Button.jsx';
 import Paragraphs from '../../components/public/Paragraphs.jsx';
+import Button from '../../components/ui/Button.jsx';
 import NotFound from './NotFound.jsx';
 
 export default function LeadershipMessage() {
-    const { memberId } = useParams();
+    const { id } = useParams();
     const { t, tr } = useI18n();
+    const [member, setMember] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [notFound, setNotFound] = useState(false);
 
-    const member = LEADERSHIP_MEMBERS.find(
-        (item) => item.id === memberId
-    );
+    useEffect(() => {
+        let active = true;
+
+        async function loadMember() {
+            try {
+                const data = await api.get(
+                    'leadershipMembers',
+                    id,
+                    { publicOnly: true }
+                );
+
+                if (active) setMember(data);
+            } catch {
+                if (active) setNotFound(true);
+            } finally {
+                if (active) setLoading(false);
+            }
+        }
+
+        loadMember();
+
+        return () => {
+            active = false;
+        };
+    }, [id]);
 
     useDocumentMeta(
-        member ? tr(member.name) : 'Leadership Message',
-        member ? tr(member.designation) : undefined
+        member ? tr(member.name) : 'Leadership Message'
     );
 
-    if (!member) {
+    if (loading) {
+        return (
+            <section className="section">
+                <div className="container">
+                    <p>Loading message...</p>
+                </div>
+            </section>
+        );
+    }
+
+    if (notFound || !member) {
         return <NotFound />;
     }
 
@@ -31,19 +66,18 @@ export default function LeadershipMessage() {
                 title={tr(member.designation)}
                 crumbs={[
                     { label: 'Home', to: '/' },
-                    { label: 'Leadership', to: '/leadership' },
+                    { label: 'Leadership', to: '/' },
                     { label: tr(member.name) },
                 ]}
             />
 
             <section className="section">
                 <div className="container container--narrow">
-
                     <article className="leadership-message-page">
 
                         <div className="leadership-message-page__header">
                             <img
-                                src={member.photo}
+                                src={member.photo || '/assets/placeholder.jpg'}
                                 alt={tr(member.name)}
                                 className="leadership-message-page__photo"
                             />
@@ -68,7 +102,6 @@ export default function LeadershipMessage() {
                         </div>
 
                     </article>
-
                 </div>
             </section>
         </>

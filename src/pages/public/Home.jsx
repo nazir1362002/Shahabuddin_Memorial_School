@@ -14,7 +14,6 @@ import {
   Award,
   Navigation
 } from 'lucide-react';
-import { LEADERSHIP_MEMBERS } from '../../data/leadership.js';
 import { api } from '../../api/client.js';
 import { useAsync } from '../../hooks/useAsync.js';
 import { useDocumentMeta } from '../../hooks/useDocumentMeta.js';
@@ -35,7 +34,7 @@ const SCHOOL_MAP_URL = 'https://maps.app.goo.gl/r3mXGrMZ57334NRu8';
 // Everything the home page needs, published content only (FR-001).
 async function loadHome() {
   const published = { publicOnly: true };
-  const [notices, categories, news, events, pages, images, sections, classes, teachers, achievements, academicPerformance] = await Promise.all([
+  const [notices, categories, news, events, pages, images, sections, classes, teachers, leadershipMembers, achievements, academicPerformance] = await Promise.all([
     api.list('notices', published),
     api.list('noticeCategories'),
     api.list('news', published),
@@ -45,6 +44,7 @@ async function loadHome() {
     api.list('academicSections', published),
     api.list('classes'),
     api.list('teachers', published),
+    api.list('leadershipMembers', published),
     api.list('achievements', published),
     api.list('academicPerformance', published),
   ]);
@@ -59,6 +59,7 @@ async function loadHome() {
     sectionCount: sections.length,
     classCount: classes.filter((c) => sectionIds.has(c.sectionId)).length,
     teacherCount: teachers.length,
+    leadershipMembers,
     achievements: achievements.sort((a, b) => a.sortOrder - b.sortOrder),
     academicPerformance: academicPerformance.sort(
       (a, b) => a.year - b.year
@@ -265,14 +266,13 @@ function PerformanceChart({ records }) {
   );
 }
 
-function LeadershipCard({ member, tr }) {
-  if (!member) return null;
 
+function LeadershipCard({ member, tr }) {
   return (
-    <article className={`leadership-card leadership-card--${member.id}`}>
+    <article className="leadership-card">
       <div className="leadership-card__photo-wrap">
         <img
-          src={member.photo}
+          src={member.photo || '/assets/placeholder.jpg'}
           alt={tr(member.name)}
           className="leadership-card__photo"
           loading="lazy"
@@ -416,14 +416,15 @@ export default function Home() {
 
               {/* Headteacher's message */}
 
-              {/* Messages from Leadership */}
+
+              {/* Messages from Leadership
               <section className="section leadership-section">
                 <div className="container">
                   <SectionTitle title="Messages from Leadership" />
 
                   <div className="leadership-hierarchy">
 
-                    {/* Level 1: Chairman */}
+                    {/* Level 1: Chairman 
                     <div className="leadership-level leadership-level--top">
                       <LeadershipCard
                         member={LEADERSHIP_MEMBERS.find(
@@ -433,7 +434,7 @@ export default function Home() {
                       />
                     </div>
 
-                    {/* Level 2: Director and Guardian Selected Member */}
+                    {/* Level 2: Director and Guardian Selected Member 
                     <div className="leadership-level leadership-level--board">
                       {LEADERSHIP_MEMBERS
                         .filter((member) => member.group === 'board')
@@ -446,7 +447,7 @@ export default function Home() {
                         ))}
                     </div>
 
-                    {/* Level 3: Headmaster */}
+                    {/* Level 3: Headmaster 
                     <div className="leadership-level leadership-level--management">
                       <LeadershipCard
                         member={LEADERSHIP_MEMBERS.find(
@@ -456,7 +457,7 @@ export default function Home() {
                       />
                     </div>
 
-                    {/* Level 4: Assistant Headmaster */}
+                    {/* Level 4: Assistant Headmaster 
                     <div className="leadership-level leadership-level--management">
                       <LeadershipCard
                         member={LEADERSHIP_MEMBERS.find(
@@ -468,7 +469,48 @@ export default function Home() {
 
                   </div>
                 </div>
-              </section>
+              </section> */}
+
+              {/* Dynamic Leadership Hierarchy */}
+              {d.leadershipMembers.length > 0 && (
+                <section className="section leadership-section">
+                  <div className="container">
+                    <SectionTitle title="Messages from Leadership" />
+
+                    <div className="leadership-hierarchy">
+                      {[...new Set(
+                        d.leadershipMembers.map((m) => Number(m.hierarchyLevel))
+                      )]
+                        .sort((a, b) => a - b)
+                        .map((level) => (
+                          <div
+                            key={level}
+                            className={`leadership-level leadership-level--${level}`}
+                          >
+                            {d.leadershipMembers
+                              .filter(
+                                (member) =>
+                                  Number(member.hierarchyLevel) === level
+                              )
+                              .sort(
+                                (a, b) =>
+                                  Number(a.displayOrder) - Number(b.displayOrder)
+                              )
+                              .map((member) => (
+                                <LeadershipCard
+                                  key={member.id}
+                                  member={member}
+                                  tr={tr}
+                                />
+                              ))}
+                          </div>
+                        ))}
+                    </div>
+                  </div>
+                </section>
+              )}
+
+
 
               {/* Notice Board + Upcoming Events */}
               <section className="section home-updates">

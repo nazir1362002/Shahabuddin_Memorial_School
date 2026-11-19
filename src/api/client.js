@@ -11,6 +11,7 @@
 import notices from '../mock/notices.json';
 import noticeCategories from '../mock/noticeCategories.json';
 import teachers from '../mock/teachers.json';
+import leadershipMembers from '../mock/leadershipMembers.json';
 import academics from '../mock/academics.json';
 import news from '../mock/news.json';
 import events from '../mock/events.json';
@@ -30,6 +31,7 @@ const db = {
   notices: clone(notices),
   noticeCategories: clone(noticeCategories),
   teachers: clone(teachers),
+  leadershipMembers: clone(leadershipMembers),
   academicSections: clone(academics.academicSections),
   classes: clone(academics.classes),
   subjects: clone(academics.subjects),
@@ -53,6 +55,7 @@ let currentAdmin = 'System';
 const ENTITY_LABEL = {
   notices: 'Notice',
   teachers: 'Teacher',
+  leadershipMembers: 'LeadershipMember',
   news: 'News',
   events: 'Event',
   achievements: 'SchoolAchievement',
