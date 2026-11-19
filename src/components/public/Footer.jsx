@@ -17,7 +17,7 @@ export default function Footer() {
             <img src={settings.logo} alt="" className="brand__logo" width="44" height="44" />
             <span className="brand--footer">{tr(settings.schoolName)}</span>
           </div>
-          <p className="footer-text">{t('footer.about')}</p>
+          {/* <p className="footer-text">{t('footer.about')}</p> */}
         </div>
 
         <nav aria-label={t('footer.quickLinks')}>
