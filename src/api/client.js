@@ -33,6 +33,7 @@ const db = {
   teachers: clone(teachers),
   leadershipMembers: clone(leadershipMembers),
   academicSections: clone(academics.academicSections),
+  clubs: clone(academics.clubs || []),
   classes: clone(academics.classes),
   subjects: clone(academics.subjects),
   news: clone(news),
