@@ -2,6 +2,7 @@
   {
     "id": "t-001",
     "type": "teacher",
+    "position": "headmaster",
     "name": {
       "en": "Rahima Akter",
       "bn": "রহিমা আক্তার"
@@ -20,6 +21,7 @@
   {
     "id": "t-002",
     "type": "teacher",
+    "position": "teacher",
     "name": {
       "en": "Abdul Karim",
       "bn": "আব্দুল করিম"
@@ -38,6 +40,7 @@
   {
     "id": "t-003",
     "type": "teacher",
+    "position": "teacher",
     "name": {
       "en": "Nasrin Sultana",
       "bn": "নাসরিন সুলতানা"
@@ -56,6 +59,7 @@
   {
     "id": "t-004",
     "type": "teacher",
+    "position": "teacher",
     "name": {
       "en": "Mizanur Rahman",
       "bn": "মিজানুর রহমান"
@@ -74,6 +78,7 @@
   {
     "id": "t-005",
     "type": "teacher",
+    "position": "teacher",
     "name": {
       "en": "Farzana Haque",
       "bn": "ফারজানা হক"
@@ -92,6 +97,7 @@
   {
     "id": "t-006",
     "type": "staff",
+    "position": "staff",
     "name": {
       "en": "Shahidul Islam",
       "bn": "শহিদুল ইসলাম"
@@ -110,6 +116,7 @@
   {
     "id": "t-007",
     "type": "teacher",
+    "position": "teacher",
     "name": {
       "en": "Tanvir Ahmed",
       "bn": "তানভীর আহমেদ"
@@ -128,6 +135,7 @@
   {
     "id": "t-008",
     "type": "staff",
+    "position": "staff",
     "name": {
       "en": "Salma Begum",
       "bn": "সালমা বেগম"

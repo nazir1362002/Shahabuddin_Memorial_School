@@ -1547,6 +1547,54 @@
   justify-self: start;
 }
 
+/* Teachers & Staff hierarchy */
+
+.teachers-directory {
+  display: grid;
+  gap: 48px;
+}
+
+.teachers-section {
+  display: grid;
+  gap: 22px;
+}
+
+.teachers-section .section-title {
+  margin: 0;
+  text-align: center;
+}
+
+.teachers-section--headmaster {
+  justify-items: center;
+}
+
+.headmaster-card {
+  width: 100%;
+  max-width: 320px;
+}
+
+.headmaster-card .teacher-card {
+  border: 2px solid var(--color-primary);
+}
+
+.headmaster-card .teacher-card__photo {
+  aspect-ratio: 4 / 3;
+}
+
+.headmaster-card .teacher-card__name {
+  font-size: 1.3rem;
+}
+
+@media (max-width: 768px) {
+  .teachers-directory {
+    gap: 36px;
+  }
+
+  .headmaster-card {
+    max-width: 280px;
+  }
+}
+
 .teacher-card {
   overflow: hidden;
   height: 100%;

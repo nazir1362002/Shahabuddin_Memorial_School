@@ -111,6 +111,7 @@
   },
   "teachers": {
     "metaDescription": "শাহাবুদ্দিন মেমোরিয়াল স্কুলের শিক্ষক ও কর্মচারী।",
+    "headmaster": "প্রধান শিক্ষক",
     "teachers": "শিক্ষক",
     "staff": "কর্মচারী",
     "searchPlaceholder": "নাম বা পদবি দিয়ে খুঁজুন"

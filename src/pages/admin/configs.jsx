@@ -38,28 +38,83 @@ export const noticeConfig = {
 };
 
 /* ---------- Teacher (FR-025) ---------- */
+// export const teacherConfig = {
+//   id: 'teachers',
+//   entity: 'teachers',
+//   singular: 'Teacher',
+//   plural: 'Teachers & Staff',
+//   fr: 'FR-025',
+//   searchKeys: ['name', 'designation'],
+//   defaults: () => ({ type: 'teacher', photo: '/assets/placeholder.jpg' }),
+//   columns: [
+//     { key: 'photo', header: 'Photo', render: (r, { tr }) => thumb(r.photo, tr(r.name)) },
+//     { key: 'name', header: 'Name', render: (r, { tr }) => tr(r.name) },
+//     { key: 'designation', header: 'Designation', render: (r, { tr }) => tr(r.designation) },
+//     { key: 'type', header: 'Type', render: (r) => label(r.type) },
+//   ],
+//   fields: [
+//     { name: 'name', label: 'Name', bilingual: true, required: true },
+//     { name: 'designation', label: 'Designation', bilingual: true, required: true },
+//     { name: 'type', label: 'Type', type: 'select', required: true, options: [{ value: 'teacher', label: 'Teacher' }, { value: 'staff', label: 'Staff' }] },
+//     { name: 'bio', label: 'Short bio', bilingual: true, type: 'textarea', rows: 3 },
+//     { name: 'photo', label: 'Photo', type: 'file', accept: IMAGE_TYPES, maxMB: 2 },
+//   ],
+// };
+
+/* ---------- Teacher & Staff (FR-025) ---------- */
 export const teacherConfig = {
   id: 'teachers',
   entity: 'teachers',
-  singular: 'Teacher',
+  singular: 'Teacher / Staff',
   plural: 'Teachers & Staff',
   fr: 'FR-025',
   searchKeys: ['name', 'designation'],
-  defaults: () => ({ type: 'teacher', photo: '/assets/placeholder.jpg' }),
+  defaults: () => ({
+    type: 'teacher',
+    position: 'teacher',
+    photo: '/assets/placeholder.jpg',
+  }),
   columns: [
-    { key: 'photo', header: 'Photo', render: (r, { tr }) => thumb(r.photo, tr(r.name)) },
-    { key: 'name', header: 'Name', render: (r, { tr }) => tr(r.name) },
-    { key: 'designation', header: 'Designation', render: (r, { tr }) => tr(r.designation) },
-    { key: 'type', header: 'Type', render: (r) => label(r.type) },
+    {
+      key: 'photo',
+      header: 'Photo',
+      render: (r, { tr }) => thumb(r.photo, tr(r.name)),
+    },
+    {
+      key: 'name',
+      header: 'Name',
+      render: (r, { tr }) => tr(r.name),
+    },
+    {
+      key: 'designation',
+      header: 'Designation',
+      render: (r, { tr }) => tr(r.designation),
+    },
+    {
+      key: 'position',
+      header: 'Position',
+      render: (r) => label(r.position || r.type),
+    },
   ],
   fields: [
     { name: 'name', label: 'Name', bilingual: true, required: true },
     { name: 'designation', label: 'Designation', bilingual: true, required: true },
-    { name: 'type', label: 'Type', type: 'select', required: true, options: [{ value: 'teacher', label: 'Teacher' }, { value: 'staff', label: 'Staff' }] },
+    {
+      name: 'position',
+      label: 'Position',
+      type: 'select',
+      required: true,
+      options: [
+        { value: 'headmaster', label: 'Headmaster' },
+        { value: 'teacher', label: 'Teacher' },
+        { value: 'staff', label: 'Staff' },
+      ],
+    },
     { name: 'bio', label: 'Short bio', bilingual: true, type: 'textarea', rows: 3 },
     { name: 'photo', label: 'Photo', type: 'file', accept: IMAGE_TYPES, maxMB: 2 },
   ],
 };
+
 /* ---------- Leadership Member (FR-025) ---------- */
 
 export const leadershipConfig = {

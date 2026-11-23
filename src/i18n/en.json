@@ -111,6 +111,7 @@
   },
   "teachers": {
     "metaDescription": "Teachers and staff of Shahabuddin Memorial School and College.",
+    "headmaster": "Headmaster",
     "teachers": "Teachers",
     "staff": "Staff",
     "searchPlaceholder": "Search by name or designation"
