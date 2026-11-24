@@ -15,7 +15,7 @@
       "en": "Leads the school's academic programme. Placeholder biography.",
       "bn": "বিদ্যালয়ের একাডেমিক কার্যক্রম পরিচালনা করেন। নমুনা পরিচিতি।"
     },
-    "photo": "/assets/principal.jpg",
+    "photo": "/assets/placeholder.jpg",
     "status": "PUBLISHED"
   },
   {
@@ -34,7 +34,7 @@
       "en": "Teaches Mathematics for secondary classes. Placeholder biography.",
       "bn": "মাধ্যমিক শ্রেণির গণিত পড়ান। নমুনা পরিচিতি।"
     },
-    "photo": "/assets/principal.jpg",
+    "photo": "/assets/placeholder.jpg",
     "status": "PUBLISHED"
   },
   {
@@ -53,7 +53,7 @@
       "en": "Placeholder biography.",
       "bn": "নমুনা পরিচিতি।"
     },
-    "photo": "/assets/principal.jpg",
+    "photo": "/assets/placeholder.jpg",
     "status": "PUBLISHED"
   },
   {
@@ -72,7 +72,7 @@
       "en": "Placeholder biography.",
       "bn": "নমুনা পরিচিতি।"
     },
-    "photo": "/assets/principal.jpg",
+    "photo": "/assets/placeholder.jpg",
     "status": "PUBLISHED"
   },
   {
@@ -91,7 +91,7 @@
       "en": "Placeholder biography.",
       "bn": "নমুনা পরিচিতি।"
     },
-    "photo": "/assets/principal.jpg",
+    "photo": "/assets/placeholder.jpg",
     "status": "PUBLISHED"
   },
   {
@@ -110,7 +110,7 @@
       "en": "Placeholder biography.",
       "bn": "নমুনা পরিচিতি।"
     },
-    "photo": "/assets/principal.jpg",
+    "photo": "/assets/placeholder.jpg",
     "status": "PUBLISHED"
   },
   {
@@ -129,7 +129,7 @@
       "en": "Draft profile awaiting approval.",
       "bn": "অনুমোদনের অপেক্ষায় থাকা খসড়া।"
     },
-    "photo": "/assets/principal.jpg",
+    "photo": "/assets/placeholder.jpg",
     "status": "DRAFT"
   },
   {
@@ -148,7 +148,7 @@
       "en": "Draft profile.",
       "bn": "খসড়া প্রোফাইল।"
     },
-    "photo": "/assets/principal.jpg",
+    "photo": "/assets/placeholder.jpg",
     "status": "DRAFT"
   }
 ]
