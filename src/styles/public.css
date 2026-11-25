@@ -732,11 +732,9 @@
   padding: 0;
   margin: 0;
   list-style: none;
-  animation: notice-scroll 20s linear infinite;
-}
 
-.ticker__list:hover {
-  animation-play-state: paused;
+  /* Start with notices already visible */
+  animation: notice-scroll 20s linear infinite;
 }
 
 .ticker__list li {
@@ -754,13 +752,18 @@
   text-decoration: underline;
 }
 
+.ticker__list:hover {
+  animation-play-state: paused;
+}
+
+/* Seamless scrolling */
 @keyframes notice-scroll {
   from {
-    transform: translateX(100%);
+    transform: translateX(0);
   }
 
   to {
-    transform: translateX(-100%);
+    transform: translateX(-50%);
   }
 }
 
@@ -768,22 +771,34 @@
 @media (max-width: 600px) {
   .ticker__inner {
     gap: 10px;
+    min-height: 48px;
   }
 
   .ticker__label {
-    padding: 12px 10px;
-    font-size: 13px;
+    padding: 10px 9px;
+    font-size: 12px;
+  }
+
+  .ticker__live-dot {
+    width: 7px;
+    height: 7px;
   }
 
   .ticker__list {
-    gap: 35px;
-    animation-duration: 25s;
+    gap: 30px;
+    animation-duration: 18s;
+  }
+
+  .ticker__list a {
+    font-size: 13px;
   }
 }
 
 /* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .ticker__list {
+
+  .ticker__list,
+  .ticker__live-dot {
     animation: none;
   }
 }

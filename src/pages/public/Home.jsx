@@ -324,9 +324,19 @@ export default function Home() {
             </Link>
             <div className="ticker__viewport">
               <ul className="ticker__list">
+                {/* Original notices — visible and clickable immediately */}
                 {data.notices.slice(0, 3).map((n) => (
                   <li key={n.id}>
                     <Link to={`/notices/${n.id}`}>
+                      {tr(n.title)}
+                    </Link>
+                  </li>
+                ))}
+
+                {/* Duplicate notices — used for seamless scrolling */}
+                {data.notices.slice(0, 3).map((n) => (
+                  <li key={`duplicate-${n.id}`} aria-hidden="true">
+                    <Link to={`/notices/${n.id}`} tabIndex={-1}>
                       {tr(n.title)}
                     </Link>
                   </li>
