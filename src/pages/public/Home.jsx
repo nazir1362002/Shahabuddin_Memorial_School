@@ -28,6 +28,7 @@ import Button from '../../components/ui/Button.jsx';
 import Card from '../../components/ui/Card.jsx';
 import Tabs from '../../components/ui/Tabs.jsx';
 import { AsyncView } from '../../components/ui/StateBlock.jsx';
+import SectionAnimation from '../../components/public/SectionAnimation.jsx';
 
 const SCHOOL_MAP_URL = 'https://maps.app.goo.gl/r3mXGrMZ57334NRu8';
 
@@ -374,18 +375,19 @@ export default function Home() {
           return (
             <>
               {/* About Our School and Facilities */}
-              <section className="section school-about-section">
+              {/* <section className="section school-about-section">
+
                 <div className="container">
                   <SectionTitle title="About Our School" />
 
                   <div className="school-about-layout">
 
-                    {/* Left: Automatic image slider */}
+                    {/* Left: Automatic image slider 
                     <div className="school-about-gallery">
                       <SchoolImageSlider images={d.images} tr={tr} />
                     </div>
 
-                    {/* Right: School facilities */}
+                    {/* Right: School facilities 
                     <div className="school-about-content">
                       <span className="school-about-eyebrow">
                         {t('home.ourFacilities')}
@@ -421,10 +423,74 @@ export default function Home() {
 
                   </div>
                 </div>
+              </section>*/}
+              {/* About Our School and Facilities */}
+              <section className="section school-about-section">
+                <div className="container">
+                  <SectionTitle title="About Our School" />
+
+                  <div className="school-about-layout">
+
+                    {/* Left: Automatic image slider */}
+                    <div className="school-about-gallery">
+                      <SchoolImageSlider images={d.images} tr={tr} />
+                    </div>
+
+                    {/* Middle: School facilities */}
+                    <div className="school-about-content">
+                      <span className="school-about-eyebrow">
+                        {t('home.ourFacilities')}
+                      </span>
+
+                      <h2>{t('home.facilitiesHeading')}</h2>
+
+                      <p className="school-about-description">
+                        {t('home.facilitiesDescription')}
+                      </p>
+
+                      <div className="school-facilities-grid">
+                        {FACILITIES.map(({ icon: Icon, title, description }) => (
+                          <div className="school-facility" key={title.en}>
+                            <span className="school-facility__icon">
+                              <Icon size={23} />
+                            </span>
+
+                            <div>
+                              <h3>{tr(title)}</h3>
+                              <p>{tr(description)}</p>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <Button to="/about" variant="primary">
+                        {t('home.learnMore')}
+                      </Button>
+                    </div>
+
+                    {/* Right: Educational GIF animation */}
+                    <div className="school-about-animation">
+                      <SectionAnimation
+                        src="/assets/animations/STUDENT.gif"
+                        alt="Students learning together"
+                      />
+                      <SectionAnimation
+                        src="/assets/animations/Soccer.gif"
+                        alt="Soccer"
+                      />
+
+                      <SectionAnimation
+                        src="/assets/animations/Bus.gif"
+                        alt="Teacher teaching students"
+                      />
+                    </div>
+
+                  </div>
+                </div>
               </section>
 
 
-              {/* Headteacher's message */}
+
 
 
               {/* Messages from Leadership
@@ -712,6 +778,13 @@ export default function Home() {
                             </article>
                           );
                         })}
+                    </div>
+                    {/* School Achievements Animation */}
+                    <div className="school-achievements-intro">
+                      <SectionAnimation
+                        src="/assets/animations/five star rating.gif"
+                        alt="Trophy celebrating school achievements"
+                      />
                     </div>
 
                     {/* SSC and HSC performance */}

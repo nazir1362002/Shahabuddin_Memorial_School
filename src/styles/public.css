@@ -3645,3 +3645,105 @@ upcoming {
     height: 125px;
   }
 }
+
+/* ---------- Homepage educational animations ---------- */
+
+.section-animation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 340px;
+  margin: 20px auto;
+}
+
+.section-animation img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* About School layout with educational animation */
+
+.school-about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 0.8fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.school-about-animation {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.school-about-animation .section-animation {
+  width: 100%;
+  max-width: 175px;
+  margin: 0 auto;
+}
+
+.school-about-animation img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .school-about-animation {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .school-about-animation .section-animation {
+    max-width: 115px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .school-about-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .school-about-animation .section-animation {
+    max-width: 240px;
+  }
+}
+
+.school-achievements-intro {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 0 10px;
+}
+
+.school-achievements-intro .section-animation {
+  width: 100%;
+  max-width: 200px;
+  margin: 0 auto;
+}
+
+.school-achievements-intro img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 600px) {
+  .school-achievements-intro .section-animation {
+    max-width: 150px;
+  }
+
+  .school-achievements-intro {
+    padding: 15px 0 5px;
+  }
+}
