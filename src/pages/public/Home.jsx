@@ -1,3 +1,5 @@
+import { motion, useReducedMotion } from 'motion/react';
+import Reveal from '../../components/ui/Reveal.jsx';
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
@@ -308,6 +310,7 @@ export default function Home() {
   const state = useAsync(loadHome, []);
   const [feedTab, setFeedTab] = useState('all');
   const [performanceTab, setPerformanceTab] = useState('SSC');
+  const shouldReduceMotion = useReducedMotion();
 
   useDocumentMeta(tr(settings.schoolName), t('home.metaDescription'));
 
@@ -352,12 +355,35 @@ export default function Home() {
 
       {/* Quick links overlap the bottom edge of the hero */}
       <section className="container quick-links" aria-label={t('home.quickAccess')}>
-        {QUICK.map(({ to, icon: Icon, key }) => (
+        {/* {QUICK.map(({ to, icon: Icon, key }) => (
           <Link key={key} to={to} className="quick-links__item">
             <Icon size={26} aria-hidden="true" />
             <span className="quick-links__label">{t(`home.quick.${key}`)}</span>
             <span className="quick-links__hint">{t(`home.quick.${key}Hint`)}</span>
           </Link>
+        ))} */}
+        {QUICK.map(({ to, icon: Icon, key }, index) => (
+          <motion.div
+            key={key}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
+            whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{
+              duration: 0.55,
+              delay: index * 0.1,
+              ease: 'easeOut',
+            }}
+          >
+            <Link to={to} className="quick-links__item">
+              <Icon size={26} aria-hidden="true" />
+              <span className="quick-links__label">
+                {t(`home.quick.${key}`)}
+              </span>
+              <span className="quick-links__hint">
+                {t(`home.quick.${key}Hint`)}
+              </span>
+            </Link>
+          </motion.div>
         ))}
       </section>
 
@@ -426,7 +452,7 @@ export default function Home() {
               </section>*/}
               {/* About Our School and Facilities */}
               <section className="section school-about-section">
-                <div className="container">
+                <Reveal className="container">
                   <SectionTitle title="About Our School" />
 
                   <div className="school-about-layout">
@@ -486,7 +512,7 @@ export default function Home() {
                     </div>
 
                   </div>
-                </div>
+                </Reveal>
               </section>
 
 
@@ -550,7 +576,7 @@ export default function Home() {
               {/* Dynamic Leadership Hierarchy */}
               {d.leadershipMembers.length > 0 && (
                 <section className="section leadership-section">
-                  <div className="container">
+                  <Reveal className="container">
                     <SectionTitle title="Messages from Leadership" />
 
                     <div className="leadership-hierarchy">
@@ -582,7 +608,7 @@ export default function Home() {
                           </div>
                         ))}
                     </div>
-                  </div>
+                  </Reveal>
                 </section>
               )}
 
@@ -590,7 +616,7 @@ export default function Home() {
 
               {/* Notice Board + Upcoming Events */}
               <section className="section home-updates">
-                <div className="container home-split">
+                <Reveal className="container home-split">
 
                   {/* Notice Board */}
                   <div className="updates-panel updates-panel--notices">
@@ -720,7 +746,7 @@ export default function Home() {
 
 
 
-                </div>
+                </Reveal>
               </section>
 
               {/* News & events with filter tabs */}
@@ -741,7 +767,15 @@ export default function Home() {
                     <p className="muted">{t('state.emptyTitle')}</p>
                   ) : (
                     <div className="card-grid">
-                      {feed.map((item) => <NewsCard key={`${item.kind}-${item.id}`} item={item} />)}
+                      {feed.map((item, index) => (
+                        <Reveal
+                          key={`${item.kind}-${item.id}`}
+                          delay={index * 0.1}
+                          duration={0.6}
+                        >
+                          <NewsCard item={item} />
+                        </Reveal>
+                      ))}
                     </div>
                   )}
                 </div>
@@ -749,7 +783,7 @@ export default function Home() {
               {/* Performance  and Achievements */}
               {data && (
                 <section className="section school-statistics">
-                  <div className="container">
+                  <Reveal className="container">
                     <SectionTitle
                       title={t('home.schoolStatistics')}
                       subtitle={t('home.schoolStatisticsDescription')}
@@ -835,7 +869,7 @@ export default function Home() {
                         />
                       </div>
                     </div>
-                  </div>
+                  </Reveal>
                 </section>
               )}
 
@@ -845,7 +879,7 @@ export default function Home() {
               {/* Gallery strip */}
               {d.images.length > 0 && (
                 <section className="section">
-                  <div className="container">
+                  <Reveal className="container">
                     <SectionTitle
                       title={t('gallery.title')}
                       linkTo="/gallery"
@@ -881,7 +915,7 @@ export default function Home() {
                         </ul>
                       </div>
                     </div>
-                  </div>
+                  </Reveal>
                 </section>
               )}
             </>
@@ -891,7 +925,7 @@ export default function Home() {
 
       {/* Location + contact */}
       <section className="section section--tint">
-        <div className="container location">
+        <Reveal className="container location">
           <div>
             <SectionTitle title={t('home.visit')} />
             <ul className="contact-list">
@@ -921,7 +955,7 @@ export default function Home() {
               </div>
             )}
           </Card>
-        </div>
+        </Reveal>
       </section>
     </>
   );

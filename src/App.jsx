@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import PublicLayout from './layouts/PublicLayout.jsx';
 import AdminLayout from './layouts/AdminLayout.jsx';
+import ScrollMotion from './components/public/ScrollMotion.jsx';
 
 import Home from './pages/public/Home.jsx';
 import About from './pages/public/About.jsx';
@@ -42,50 +43,53 @@ import AdminUsers from './pages/admin/AdminUsers.jsx';
 // Admin routes live under /admin/* and share the protected-looking AdminLayout.
 export default function App() {
   return (
-    <Routes>
-      <Route element={<PublicLayout />}>
-        <Route index element={<Home />} />
-        <Route path="about" element={<About />} />
-        <Route path="about/mission-vision" element={<MissionVision />} />
-        <Route path="about/headteacher-message" element={<HeadteacherMessage />} />
-        <Route path="leadership/:id" element={<LeadershipMessage />} />
-        <Route path="academics" element={<Academics />} />
-        <Route path="academics/:sectionId" element={<Academics />} />
-        <Route path="teachers" element={<Teachers />} />
-        <Route path="notices" element={<Notices />} />
-        <Route path="notices/:id" element={<NoticeDetail />} />
-        <Route path="news" element={<NewsEvents />} />
-        <Route path="news/:kind/:id" element={<NewsDetail />} />
+    <>
+      <ScrollMotion />
+      <Routes>
+        <Route element={<PublicLayout />}>
+          <Route index element={<Home />} />
+          <Route path="about" element={<About />} />
+          <Route path="about/mission-vision" element={<MissionVision />} />
+          <Route path="about/headteacher-message" element={<HeadteacherMessage />} />
+          <Route path="leadership/:id" element={<LeadershipMessage />} />
+          <Route path="academics" element={<Academics />} />
+          <Route path="academics/:sectionId" element={<Academics />} />
+          <Route path="teachers" element={<Teachers />} />
+          <Route path="notices" element={<Notices />} />
+          <Route path="notices/:id" element={<NoticeDetail />} />
+          <Route path="news" element={<NewsEvents />} />
+          <Route path="news/:kind/:id" element={<NewsDetail />} />
 
-        <Route path="gallery" element={<Gallery />} />
-        <Route path="gallery/:albumId" element={<GalleryAlbum />} />
-        <Route path="admission" element={<Admission />} />
-        <Route path="results" element={<Results />} />
-        <Route path="downloads" element={<Downloads />} />
-        <Route path="contact" element={<Contact />} />
-        <Route path="*" element={<NotFound />} />
-      </Route>
+          <Route path="gallery" element={<Gallery />} />
+          <Route path="gallery/:albumId" element={<GalleryAlbum />} />
+          <Route path="admission" element={<Admission />} />
+          <Route path="results" element={<Results />} />
+          <Route path="downloads" element={<Downloads />} />
+          <Route path="contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
 
-      <Route path="admin/login" element={<Login />} />
-      <Route path="admin" element={<AdminLayout />}>
-        <Route index element={<Dashboard />} />
-        <Route path="notices" element={<NoticesManager />} />
-        <Route path="news" element={<NewsEventsManager />} />
-        <Route path="teachers" element={<TeachersManager />} />
-        <Route path="leadership" element={<LeadershipManager />} />
-        <Route path="statistics" element={<SchoolStatisticsManager />} />
+        <Route path="admin/login" element={<Login />} />
+        <Route path="admin" element={<AdminLayout />}>
+          <Route index element={<Dashboard />} />
+          <Route path="notices" element={<NoticesManager />} />
+          <Route path="news" element={<NewsEventsManager />} />
+          <Route path="teachers" element={<TeachersManager />} />
+          <Route path="leadership" element={<LeadershipManager />} />
+          <Route path="statistics" element={<SchoolStatisticsManager />} />
 
-        <Route path="gallery" element={<GalleryManager />} />
-        <Route path="academics" element={<AcademicManager />} />
-        <Route path="bilingual-content" element={<BilingualContentManager />} />
-        <Route path="admission-enquiries" element={<EnquiriesManager />} />
-        <Route path="results" element={<ResultsManager />} />
-        <Route path="downloads" element={<DownloadsManager />} />
-        <Route path="users" element={<AdminUsers />} />
-        <Route path="settings" element={<SiteSettings />} />
-        <Route path="activity-logs" element={<ActivityLogs />} />
-        <Route path="*" element={<Navigate to="/admin" replace />} />
-      </Route>
-    </Routes>
+          <Route path="gallery" element={<GalleryManager />} />
+          <Route path="academics" element={<AcademicManager />} />
+          <Route path="bilingual-content" element={<BilingualContentManager />} />
+          <Route path="admission-enquiries" element={<EnquiriesManager />} />
+          <Route path="results" element={<ResultsManager />} />
+          <Route path="downloads" element={<DownloadsManager />} />
+          <Route path="users" element={<AdminUsers />} />
+          <Route path="settings" element={<SiteSettings />} />
+          <Route path="activity-logs" element={<ActivityLogs />} />
+          <Route path="*" element={<Navigate to="/admin" replace />} />
+        </Route>
+      </Routes>
+    </>
   );
 }

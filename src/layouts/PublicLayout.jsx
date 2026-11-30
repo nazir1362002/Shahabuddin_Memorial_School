@@ -3,7 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import Header from '../components/public/Header.jsx';
 import Footer from '../components/public/Footer.jsx';
 import { useI18n } from '../i18n/I18nContext.jsx';
-
+import CursorTrail from '../components/public/CursorTrail.jsx';
 // Shell for every public page: skip link, header, page content, footer.
 export default function PublicLayout() {
   const { t } = useI18n();
@@ -21,6 +21,7 @@ export default function PublicLayout() {
     <div className="public-shell">
       <a href="#content" className="skip-link">{t('nav.skip')}</a>
       <Header />
+      <CursorTrail />
       <main id="content" tabIndex={-1}>
         <Outlet />
       </main>
