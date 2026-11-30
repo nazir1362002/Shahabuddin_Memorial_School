@@ -15,6 +15,7 @@ import react from '@vitejs/plugin-react';
 // so the production host must serve index.html for unknown paths (SPA fallback).
 // In development, /api is forwarded to the Express server (cd server && npm run dev).
 export default defineConfig({
+  base: '/Shahabuddin_Memorial_School/',
   plugins: [react()],
   server: {
     port: 5173,
