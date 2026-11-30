@@ -16,6 +16,7 @@ import react from '@vitejs/plugin-react';
 // In development, /api is forwarded to the Express server (cd server && npm run dev).
 export default defineConfig({
   plugins: [react()],
+  base: '/Shahabuddin_Memorial_School/',
   server: {
     port: 5173,
     proxy: {
