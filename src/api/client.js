@@ -109,9 +109,12 @@ export const api = {
     return clone(found);
   },
 
+
   async create(entity, data) {
     await wait();
-    const item = { ...data, id: newId(entity) };
+    const { password: _password, ...rest } = data; // eslint-disable-line no-unused-vars
+    const item = { ...rest, id: newId(entity) };
+    //const item = { ...data, id: newId(entity) };
     db[entity].unshift(item);
     log(item.status === 'PUBLISHED' ? 'PUBLISH' : 'CREATE', entity, item.id);
     return clone(item);
@@ -135,6 +138,13 @@ export const api = {
     await wait();
     db[entity] = db[entity].filter((x) => x.id !== id);
     log('DELETE', entity, id);
+    return { ok: true };
+  },
+  async resetAdminPassword(id, password) {
+    await wait();
+    if (!password || password.length < 10) throw new Error('passwordTooShort');
+    if (!db.admins.find((a) => a.id === id)) throw new Error('Not found');
+    log('UPDATE', 'admins', id);
     return { ok: true };
   },
 
