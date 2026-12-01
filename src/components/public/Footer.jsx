@@ -48,7 +48,9 @@ export default function Footer() {
             <li><MapPin size={16} aria-hidden="true" /> <span>{tr(settings.address)}</span></li>
             <li><Phone size={16} aria-hidden="true" /> <a href={`tel:${settings.phone}`}>{settings.phone}</a></li>
             <li><Mail size={16} aria-hidden="true" /> <a href={`mailto:${settings.email}`}>{settings.email}</a></li>
-            {settings.officeHours && <li><Clock size={16} aria-hidden="true" /> <span>{tr(settings.officeHours)}</span></li>}
+            {/* {settings.officeHours && <li><Clock size={16} aria-hidden="true" /> <span>{tr(settings.officeHours)}</span></li>} */}
+            {tr(settings.officeHours) && <li><Clock size={16} /> <span>{tr(settings.officeHours)}</span></li>}
+
           </ul>
           <div className="footer-social">
             {settings.social?.facebook && (
