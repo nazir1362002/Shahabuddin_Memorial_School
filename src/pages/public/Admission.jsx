@@ -16,7 +16,7 @@ import { AsyncView } from '../../components/ui/StateBlock.jsx';
 
 // Admission information + enquiry form (FR-012, FR-013).
 // Fields: name, guardianName, phone, email, classApplied, message.
-const EMPTY = { name: '', guardianName: '', phone: '', email: '', classApplied: '', message: '' };
+const EMPTY = { name: '', guardianName: '', phone: '', email: '', classApplied: '', message: '', website: '' };
 
 export default function Admission() {
   const { t, tr } = useI18n();
@@ -34,6 +34,7 @@ export default function Admission() {
     email: [email],
     classApplied: [required],
     message: [maxLen(1000)],
+
   });
 
   const submit = async (e) => {
@@ -101,6 +102,16 @@ export default function Admission() {
                 <FormField label={t('admission.message')} type="textarea" rows={4} {...form.bind('message')} />
                 {submitError && <p className="field__error" role="alert">{t('state.submitError')}</p>}
                 <Button type="submit" disabled={submitting}>{submitting ? t('common.sending') : t('admission.submit')}</Button>
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{ position: "absolute", left: "-9999px" }}
+                  value={form.values.website}
+                  onChange={(e) => form.set("website", e.target.value)}
+                />
               </form>
             )}
           </Card>

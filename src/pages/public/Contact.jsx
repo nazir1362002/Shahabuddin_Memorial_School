@@ -13,7 +13,7 @@ import Card from '../../components/ui/Card.jsx';
 
 // Contact details, map and enquiry form (FR-017, FR-018).
 // Fields: name, email, phone, subject, message.
-const EMPTY = { name: '', email: '', phone: '', subject: '', message: '' };
+const EMPTY = { name: '', email: '', phone: '', subject: '', message: '', website: '' };
 const SCHOOL_MAP_URL = 'https://maps.app.goo.gl/r3mXGrMZ57334NRu8';
 
 export default function Contact() {
@@ -112,6 +112,16 @@ export default function Contact() {
                 <FormField label={t('contact.message')} type="textarea" rows={5} required {...form.bind('message')} />
                 {submitError && <p className="field__error" role="alert">{t('state.submitError')}</p>}
                 <Button type="submit" disabled={submitting}>{submitting ? t('common.sending') : t('contact.submit')}</Button>
+                <input
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  style={{ position: "absolute", left: "-9999px" }}
+                  value={form.values.website}
+                  onChange={(e) => form.set("website", e.target.value)}
+                />
               </form>
             )}
           </Card>
