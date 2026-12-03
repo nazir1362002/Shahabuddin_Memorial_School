@@ -3678,13 +3678,13 @@ upcoming {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 12px;
+  gap: 0;
   width: 100%;
 }
 
 .school-about-animation .section-animation {
   width: 100%;
-  max-width: 175px;
+  max-width: 250px;
   margin: 0 auto;
 }
 
@@ -3699,7 +3699,7 @@ upcoming {
   .school-about-animation {
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 4px;
   }
 
   .school-about-animation .section-animation {
@@ -3722,29 +3722,33 @@ upcoming {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 25px 0 10px;
+  padding: 0 0 10px;
 }
 
 .school-achievements-intro .section-animation {
   width: 100%;
-  max-width: 200px;
-  margin: 0 auto;
+  max-width: 600px;
+  height: 220px;
+  margin: 0 0;
+  overflow: hidden;
 }
 
 .school-achievements-intro img {
   display: block;
   width: 100%;
-  height: auto;
-  object-fit: contain;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 70%;
 }
 
 @media (max-width: 600px) {
   .school-achievements-intro .section-animation {
     max-width: 150px;
+    height: 75px;
   }
 
   .school-achievements-intro {
-    padding: 15px 0 5px;
+    padding: 0 0 5px;
   }
 }
 
@@ -3935,172 +3939,21 @@ upcoming {
    PREMIUM PRISMATIC CURSOR
 ========================================== */
 
-.cursor-trail {
+
+.fairy-dust-cursor {
   position: fixed;
   inset: 0;
-  z-index: 99999;
-  pointer-events: none;
-  overflow: hidden;
-  opacity: 0;
-  transition: opacity 250ms ease;
-  isolation: isolate;
-}
-
-.cursor-trail--visible {
-  opacity: 1;
-}
-
-/* Large atmospheric glow */
-.cursor-trail__glow {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 95px;
-  height: 95px;
-  border-radius: 50%;
-  background: conic-gradient(#ff287c,
-      #ffad32,
-      #f4f83c,
-      #27e6a1,
-      #20cfff,
-      #795aff,
-      #ff287c);
-  filter: blur(24px);
-  opacity: 0.23;
-  will-change: transform;
-  transition:
-    width 350ms ease,
-    height 350ms ease,
-    opacity 350ms ease;
-}
-
-/* Glass-like rainbow ring */
-.cursor-trail__ring {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 1.5px solid transparent;
-
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.13),
-      rgba(255, 255, 255, 0.035)) padding-box,
-    conic-gradient(from 0deg,
-      #ff287c,
-      #ffad32,
-      #f4f83c,
-      #27e6a1,
-      #20cfff,
-      #795aff,
-      #ff287c) border-box;
-
-  box-shadow:
-    0 0 10px rgba(255, 255, 255, 0.3),
-    inset 0 0 10px rgba(255, 255, 255, 0.15),
-    0 0 22px rgba(90, 130, 255, 0.22);
-
-  backdrop-filter: blur(3px);
-  will-change: transform;
-  transition:
-    width 350ms cubic-bezier(.2, .8, .2, 1),
-    height 350ms cubic-bezier(.2, .8, .2, 1),
-    border-radius 350ms ease;
-}
-
-/* Flowing rainbow particles */
-.cursor-trail__particle {
-  position: absolute;
-  top: 0;
-  left: 0;
+  width: 100%;
+  height: 100%;
   display: block;
-  border-radius: 50%;
-  will-change: transform;
-  background: radial-gradient(circle at 35% 35%,
-      #ffffff,
-      var(--particle-color) 48%,
-      transparent 100%);
-  box-shadow: 0 0 13px var(--particle-color);
+  pointer-events: none;
+  z-index: 99999;
 }
 
-.cursor-trail__particle--1 {
-  --particle-color: #ff287c;
-  width: 17px;
-  height: 17px;
-}
-
-.cursor-trail__particle--2 {
-  --particle-color: #ffad32;
-  width: 14px;
-  height: 14px;
-}
-
-.cursor-trail__particle--3 {
-  --particle-color: #f4e83c;
-  width: 12px;
-  height: 12px;
-}
-
-.cursor-trail__particle--4 {
-  --particle-color: #27e6a1;
-  width: 10px;
-  height: 10px;
-}
-
-.cursor-trail__particle--5 {
-  --particle-color: #20cfff;
-  width: 9px;
-  height: 9px;
-}
-
-.cursor-trail__particle--6 {
-  --particle-color: #568bff;
-  width: 8px;
-  height: 8px;
-}
-
-.cursor-trail__particle--7 {
-  --particle-color: #795aff;
-  width: 7px;
-  height: 7px;
-}
-
-.cursor-trail__particle--8 {
-  --particle-color: #d34dff;
-  width: 6px;
-  height: 6px;
-}
-
-/* Interactive hover: ring expands */
-.cursor-trail--interactive .cursor-trail__ring {
-  width: 34px;
-  height: 34px;
-  border-radius: 42% 58% 55% 45%;
-}
-
-.cursor-trail--interactive .cursor-trail__glow {
-  width: 125px;
-  height: 125px;
-  opacity: 0.34;
-}
-
-/* Click feedback */
-.cursor-trail--click .cursor-trail__ring {
-  width: 30px;
-  height: 30px;
-}
-
-/* No effect on touch devices */
-@media (hover: none),
-(pointer: coarse) {
-  .cursor-trail {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cursor-trail {
+/* Disable cursor animation on touch devices and reduced motion */
+@media (pointer: coarse),
+(prefers-reduced-motion: reduce) {
+  .fairy-dust-cursor {
     display: none;
   }
 }
