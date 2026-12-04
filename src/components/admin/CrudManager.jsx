@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Plus, Pencil, Trash2, Eye, EyeOff, SlidersHorizontal } from 'lucide-react';
-import { api } from '../../api/client.js';
+import { api, fieldErrorsOf } from '../../api/client.js';
+import { UPLOAD_CONTEXTS } from '../../api/endpoints.js';
 import { useAsync } from '../../hooks/useAsync.js';
 import { useI18n } from '../../i18n/I18nContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
@@ -28,7 +29,31 @@ import { AsyncView } from '../ui/StateBlock.jsx';
  *   fields:  [{ name, label, type, bilingual, required, options, optionsFrom, accept, maxMB, rows, hint }]
  * }
  * Publishing requires both Bangla and English for every required bilingual field (SRS §4.3).
+ *
+ * Phase 7: the server repeats every rule. Its field errors (400 / 422 with details[].field + code)
+ * are shown next to the same fields as the local checks (see serverErrors below), and file fields
+ * upload through FileInput using UPLOAD_CONTEXTS[`${entity}.${field}`].
  */
+
+// 'title.bn' stays as it is (BilingualField reads title.en / title.bn); 'file.url' -> 'file'.
+function serverErrors(err) {
+  const out = {};
+  Object.entries(fieldErrorsOf(err)).forEach(([key, code]) => {
+    const [name, sub] = key.split('.');
+    out[sub === 'en' || sub === 'bn' ? key : name] = code;
+  });
+  return out;
+}
+
+// One short sentence for an error that is not tied to a field.
+function describe(err, fallback) {
+  if (err?.status === 0) return 'Could not reach the server. Check your connection.';
+  if (err?.status === 403) return 'Your account does not have access to this.';
+  if (err?.status === 404) return 'This item no longer exists.';
+  if (err?.status === 409) return 'This item is still used elsewhere, so it cannot be removed.';
+  if (err?.status === 429) return 'Too many requests. Please wait a moment.';
+  return fallback;
+}
 export default function CrudManager({ config, hideHeader = false }) {
   const { id, entity, singular, plural, fr, hasStatus = true, filter, sortField, searchKeys = [], columns, fields } = config;
   const { tr, fmtDate } = useI18n();
@@ -138,8 +163,15 @@ export default function CrudManager({ config, hideHeader = false }) {
       toast(hasStatus ? (publish ? 'Published' : 'Saved as draft') : 'Saved');
       closeEditor();
       state.reload();
-    } catch {
-      toast('Could not save. Please try again.', 'danger');
+    } catch (err) {
+      const fields = serverErrors(err);
+      if (Object.keys(fields).length) {
+        setErrors(fields); // the same inline messages as the local checks
+        toast(err.status === 422 ? 'Add both Bangla and English before publishing.' : 'Please fix the highlighted fields.', 'danger');
+      } else {
+        toast(describe(err, 'Could not save. Please try again.'), 'danger');
+        if (err?.status === 404) state.reload();
+      }
     } finally {
       setSaving(false);
     }
@@ -156,8 +188,14 @@ export default function CrudManager({ config, hideHeader = false }) {
       await api.update(entity, row.id, { status: publish ? 'PUBLISHED' : 'DRAFT' });
       toast(publish ? 'Published' : 'Unpublished');
       state.reload();
-    } catch {
-      toast('Could not change status.', 'danger');
+    } catch (err) {
+      if (err?.status === 422) {
+        toast('Add both Bangla and English before publishing.', 'danger');
+        openEdit(row);
+        setErrors(serverErrors(err)); // after openEdit, which clears the errors
+        return;
+      }
+      toast(describe(err, 'Could not change status.'), 'danger');
     }
   };
 
@@ -167,8 +205,12 @@ export default function CrudManager({ config, hideHeader = false }) {
       toast('Deleted');
       setToDelete(null);
       state.reload();
-    } catch {
-      toast('Could not delete.', 'danger');
+    } catch (err) {
+      toast(describe(err, 'Could not delete.'), 'danger');
+      if (err?.status === 404) {
+        setToDelete(null);
+        state.reload();
+      }
     }
   };
 
@@ -200,6 +242,7 @@ export default function CrudManager({ config, hideHeader = false }) {
           label={f.label}
           accept={f.accept}
           maxMB={f.maxMB}
+          context={UPLOAD_CONTEXTS[`${entity}.${f.name}`]}
           required={f.required}
           value={draft[f.name]}
           onChange={(v) => setValue(f.name, imageOnly ? v.url : v)}

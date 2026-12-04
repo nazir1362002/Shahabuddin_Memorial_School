@@ -10,32 +10,29 @@ import Badge from '../../components/ui/Badge.jsx';
 import { AsyncView } from '../../components/ui/StateBlock.jsx';
 
 // Dashboard home: counts for notices, news, teachers and enquiries (FR-021).
-const count = (rows, status) => rows.filter((r) => r.status === status).length;
+// Phase 7: one call to GET /api/admin/summary. The server only includes the modules this admin may
+// use (a Content Admin never triggers a 403 here) and sends recent activity to Super Admins only.
+const publishedDraft = (c) => `${c.published} published · ${c.draft} draft`;
 
 export default function Dashboard() {
   const { admin, can } = useAuth();
-  const state = useAsync(async () => {
-    const [notices, news, events, teachers, enquiries, contact, logs] = await Promise.all([
-      api.list('notices'), api.list('news'), api.list('events'), api.list('teachers'),
-      api.list('admissionEnquiries'), api.list('contactMessages'), api.list('auditLogs'),
-    ]);
-    return { notices, news: [...news, ...events], teachers, enquiries, contact, logs: logs.slice(0, 5) };
-  }, []);
+  const state = useAsync(() => api.getSummary(), []);
 
   return (
     <div>
       <AdminPageHeader title={`Welcome, ${admin.name}`} description="A summary of the website content and incoming enquiries." />
       <AsyncView state={state}>
         {(d) => {
-          // Each card links to its module; modules the admin cannot use are not linked.
+          // Each card links to its module. A module missing from the summary is not shown.
           const cards = [
-            { key: 'notices', label: 'Notices', icon: Bell, total: d.notices.length, to: '/admin/notices', detail: `${count(d.notices, 'PUBLISHED')} published · ${count(d.notices, 'DRAFT')} draft` },
-            { key: 'news', label: 'News & events', icon: Newspaper, total: d.news.length, to: '/admin/news', detail: `${count(d.news, 'PUBLISHED')} published · ${count(d.news, 'DRAFT')} draft` },
-            { key: 'teachers', label: 'Teachers & staff', icon: Users, total: d.teachers.length, to: '/admin/teachers', detail: `${count(d.teachers, 'PUBLISHED')} published · ${count(d.teachers, 'DRAFT')} draft` },
-            { key: 'enquiries', label: 'Enquiries', icon: Inbox, total: d.enquiries.length + d.contact.length, to: '/admin/admission-enquiries', detail: `${[...d.enquiries, ...d.contact].filter((e) => e.status === 'NEW').length} new` },
-          ];
+            d.notices && { key: 'notices', label: 'Notices', icon: Bell, total: d.notices.total, to: '/admin/notices', detail: publishedDraft(d.notices) },
+            d.news && { key: 'news', label: 'News & events', icon: Newspaper, total: d.news.total, to: '/admin/news', detail: publishedDraft(d.news) },
+            d.teachers && { key: 'teachers', label: 'Teachers & staff', icon: Users, total: d.teachers.total, to: '/admin/teachers', detail: publishedDraft(d.teachers) },
+            d.enquiries && { key: 'enquiries', label: 'Enquiries', icon: Inbox, total: d.enquiries.total, to: '/admin/admission-enquiries', detail: `${d.enquiries.new} new` },
+          ].filter(Boolean);
           return (
             <>
+              {cards.length === 0 && <p className="muted" role="status">No modules are assigned to your account yet. Ask a Super Admin to give you access.</p>}
               <ul className="stat-cards">
                 {cards.map(({ key, label, icon: Icon, total, to, detail }) => (
                   <li key={key}>
@@ -49,12 +46,12 @@ export default function Dashboard() {
                 ))}
               </ul>
 
-              {admin.role === 'SUPER_ADMIN' && (
+              {admin.role === 'SUPER_ADMIN' && d.recentActivity && (
                 <section className="dash-section">
                   <h2 className="dash-section__title">Recent activity</h2>
                   <Table
                     caption="Recent activity"
-                    rows={d.logs}
+                    rows={d.recentActivity}
                     columns={[
                       { key: 'action', header: 'Action', render: (l) => <Badge>{l.action}</Badge> },
                       { key: 'entityType', header: 'Entity' },

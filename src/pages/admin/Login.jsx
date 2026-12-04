@@ -12,36 +12,35 @@ import Button from '../../components/ui/Button.jsx';
 import Card from '../../components/ui/Card.jsx';
 
 // Admin login: email + password only. There is no public registration (SRS §9);
-// accounts are created by a Super Admin. UI stub: see AuthContext.
+// accounts are created by a Super Admin. The real sign-in is in AuthContext (Phase 7).
 function LoginForm() {
   const { admin, login } = useAuth();
   const { settings } = useSettings();
   const navigate = useNavigate();
   const location = useLocation();
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState(''); // '' | 'credentials' | 'limited' | 'network'
   const [busy, setBusy] = useState(false);
   useDocumentMeta('Admin sign in');
 
   const form = useForm({ email: '', password: '' }, { email: [required, email], password: [required] });
 
-  if (admin) return <Navigate to="/admin" replace />;
+  if (admin) return <Navigate to={admin.mustChangePassword ? '/admin/change-password' : '/admin'} replace />;
 
   const submit = async (e) => {
     e.preventDefault();
     if (!form.validate()) return;
     setBusy(true);
-    setFailed(false);
+    setFailed('');
     try {
-      await login(form.values.email, form.values.password);
-      navigate(location.state?.from || '/admin', { replace: true });
-    } catch {
-      setFailed(true); // generic message: do not reveal which field was wrong
+      const signedIn = await login(form.values.email, form.values.password);
+      navigate(signedIn.mustChangePassword ? '/admin/change-password' : location.state?.from || '/admin', { replace: true });
+    } catch (err) {
+      // A wrong email, a wrong password and an inactive account all give the same generic message.
+      setFailed(err?.status === 429 ? 'limited' : err?.status === 0 ? 'network' : 'credentials');
     } finally {
       setBusy(false);
     }
   };
-
-  const fillDemo = (addr) => form.reset({ email: addr, password: 'demo-password' });
 
   return (
     <div className="login-page">
@@ -52,17 +51,11 @@ function LoginForm() {
         <form onSubmit={submit} noValidate>
           <FormField label="Email" type="email" required autoComplete="username" {...form.bind('email')} />
           <FormField label="Password" type="password" required autoComplete="current-password" {...form.bind('password')} />
-          {failed && <p className="field__error" role="alert">Email or password is not correct, or the account is inactive.</p>}
+          {failed === 'credentials' && <p className="field__error" role="alert">Email or password is not correct, or the account is inactive.</p>}
+          {failed === 'limited' && <p className="field__error" role="alert">Too many attempts. Please wait a few minutes and try again.</p>}
+          {failed === 'network' && <p className="field__error" role="alert">Could not reach the server. Check your connection and try again.</p>}
           <Button type="submit" icon={LogIn} disabled={busy} className="btn--block">{busy ? 'Signing in…' : 'Sign in'}</Button>
         </form>
-
-        <div className="demo-box">
-          <p><strong>Demo only</strong> – any password works with these accounts:</p>
-          <div className="demo-box__buttons">
-            <button type="button" className="btn btn--outline btn--sm" onClick={() => fillDemo('super@sms.edu.bd')}>Super Admin</button>
-            <button type="button" className="btn btn--outline btn--sm" onClick={() => fillDemo('content.a@sms.edu.bd')}>Content Admin</button>
-          </div>
-        </div>
       </Card>
     </div>
   );

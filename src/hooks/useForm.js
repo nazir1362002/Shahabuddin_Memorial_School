@@ -42,5 +42,5 @@ export function useForm(initial, rules = {}) {
     setErrors({});
   };
 
-  return { values, errors, set, bind, validate, reset };
+  return { values, errors, set, setErrors, bind, validate, reset };
 }

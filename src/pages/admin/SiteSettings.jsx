@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { api } from '../../api/client.js';
+import { api, fieldErrorsOf } from '../../api/client.js';
 import { useAsync } from '../../hooks/useAsync.js';
 import { useToast } from '../../context/ToastContext.jsx';
 import { useSettings } from '../../context/SettingsContext.jsx';
@@ -46,8 +46,15 @@ function SettingsForm({ initial }) {
       await api.updateSettings(clean);
       refresh(); // header and footer pick up the new values
       toast('Settings saved');
-    } catch {
-      toast('Could not save settings.', 'danger');
+    } catch (err) {
+      // Server field errors use the same keys as this form ('schoolName.en' -> 'schoolName', 'phone', 'email').
+      const server = fieldErrorsOf(err);
+      const mapped = {};
+      Object.entries(server).forEach(([key, code]) => {
+        mapped[key.startsWith('schoolName') ? 'schoolName' : key.split('.')[0]] = code;
+      });
+      if (Object.keys(mapped).length) setErrors(mapped);
+      toast(Object.keys(mapped).length ? 'Please fix the highlighted fields.' : 'Could not save settings.', 'danger');
     } finally {
       setSaving(false);
     }
@@ -59,7 +66,7 @@ function SettingsForm({ initial }) {
         <h2 className="settings-card__title">School identity</h2>
         <BilingualField label="School name" name="schoolName" required value={values.schoolName} onChange={(v) => set('schoolName', v)} errors={{ en: errors.schoolName, bn: errors.schoolName }} />
         <BilingualField label="Tagline" name="tagline" value={values.tagline} onChange={(v) => set('tagline', v)} />
-        <FileInput label="Logo" accept={['png', 'jpg', 'jpeg', 'webp', 'svg']} maxMB={1} value={values.logo} onChange={(v) => set('logo', v.url)} />
+        <FileInput label="Logo" accept={['png', 'jpg', 'jpeg', 'webp', 'svg']} maxMB={1} context="logo" value={values.logo} onChange={(v) => set('logo', v.url)} />
       </Card>
 
       <Card className="settings-card">

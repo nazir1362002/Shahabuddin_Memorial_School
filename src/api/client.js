@@ -1,197 +1,178 @@
 /**
- * MOCK API CLIENT (stubs).
+ * REAL API CLIENT (Phase 7).
  *
- * Every function returns a Promise and waits a little, like a real HTTP call,
- * so loading states are visible. Data lives in memory: admin changes show up on
- * the public pages until the browser is refreshed.
+ * Same function names and the same return values as the old mock, so the pages do not change:
+ * list / get / create / update / remove, submitAdmissionEnquiry, submitContactMessage, getSettings,
+ * updateSettings, publicGalleryImages, login, setCurrentAdmin (kept as a harmless no-op).
+ * New: logout, me, changePassword, refresh (used by AuthContext), resetAdminPassword,
+ * getSummary (dashboard) and upload (FileInput).
  *
- * Replace the body of each function with fetch(API_BASE + ENDPOINTS[entity]) when
- * the backend exists. Keep the function names so pages do not change.
+ * Public pages call api.list(entity, { publicOnly: true }) -> GET /api/<entity> (published only).
+ * Admin screens call api.list(entity) -> GET /api/admin/<entity> (drafts included, module-protected).
  */
-import notices from '../mock/notices.json';
-import noticeCategories from '../mock/noticeCategories.json';
-import teachers from '../mock/teachers.json';
-import leadershipMembers from '../mock/leadershipMembers.json';
-import academics from '../mock/academics.json';
-import news from '../mock/news.json';
-import events from '../mock/events.json';
-import achievements from '../mock/achievements.json';
-import academicPerformance from '../mock/academicPerformance.json';
-import gallery from '../mock/gallery.json';
-import documents from '../mock/documents.json';
-import enquiries from '../mock/enquiries.json';
-import pages from '../mock/pages.json';
-import auditLogs from '../mock/auditLogs.json';
-import siteSettings from '../mock/siteSettings.json';
-import admins from '../mock/admins.json';
+import { ENDPOINTS, PUBLIC_LOOKUPS } from './endpoints.js';
+import { ApiError, http, requestWithTotal, tokenStore, refreshSession } from './http.js';
 
-const clone = (x) => JSON.parse(JSON.stringify(x));
+export { ApiError };
 
-const db = {
-  notices: clone(notices),
-  noticeCategories: clone(noticeCategories),
-  teachers: clone(teachers),
-  leadershipMembers: clone(leadershipMembers),
-  academicSections: clone(academics.academicSections),
-  clubs: clone(academics.clubs || []),
-  classes: clone(academics.classes),
-  subjects: clone(academics.subjects),
-  news: clone(news),
-  events: clone(events),
-  achievements: clone(achievements),
-  academicPerformance: clone(academicPerformance),
-  galleryAlbums: clone(gallery.albums),
-  galleryImages: clone(gallery.images),
-  documents: clone(documents),
-  admissionEnquiries: clone(enquiries.admissionEnquiries),
-  contactMessages: clone(enquiries.contactMessages),
-  pages: clone(pages),
-  auditLogs: clone(auditLogs),
-  admins: clone(admins),
-};
-let settings = clone(siteSettings);
-let currentAdmin = 'System';
-
-// SRS entity names used in the audit log (FR-034).
-const ENTITY_LABEL = {
-  notices: 'Notice',
-  teachers: 'Teacher',
-  leadershipMembers: 'LeadershipMember',
-  news: 'News',
-  events: 'Event',
-  achievements: 'SchoolAchievement',
-  academicPerformance: 'AcademicPerformance',
-  galleryAlbums: 'GalleryAlbum',
-  galleryImages: 'GalleryImage',
-  documents: 'Document',
-  admissionEnquiries: 'AdmissionEnquiry',
-  contactMessages: 'ContactMessage',
-  academicSections: 'AcademicSection',
-  classes: 'Class',
-  subjects: 'Subject',
-  pages: 'Page',
-  admins: 'Admin',
+const pathOf = (entity) => {
+  const p = ENDPOINTS[entity];
+  if (!p) throw new Error(`Unknown entity: ${entity}`);
+  return p;
 };
 
-const wait = (ms = 250) => new Promise((resolve) => setTimeout(resolve, ms + Math.random() * 150));
-const isPublished = (item) => !('status' in item) || item.status === 'PUBLISHED';
-const newId = (entity) => `${entity.slice(0, 3)}-${Date.now().toString(36)}`;
+// Public or admin route for one entity.
+const route = (entity, publicOnly) => {
+  const usePublic = publicOnly || PUBLIC_LOOKUPS.has(entity);
+  return { path: usePublic ? pathOf(entity) : `/admin${pathOf(entity)}`, auth: !usePublic };
+};
 
-function log(action, entity, entityId) {
-  db.auditLogs.unshift({
-    id: `log-${Date.now()}-${Math.random().toString(16).slice(2, 6)}`,
-    action,
-    entityType: ENTITY_LABEL[entity] || entity,
-    entityId,
-    admin: currentAdmin,
-    timestamp: new Date().toISOString(),
-  });
-}
+// The audit log answers with { admin, timestamp, ... } already, as the Activity Logs screen expects.
+// Ask for the biggest page the server allows: the screens filter and search in the browser.
+const PAGE = { limit: 500 };
 
 export const api = {
-  setCurrentAdmin(name) {
-    currentAdmin = name;
-  },
+  // Kept so old callers do not break; the server now records the acting admin from the token.
+  setCurrentAdmin() {},
 
   /* ---------- Generic reads / writes ---------- */
 
-  // publicOnly=true returns PUBLISHED items only (SRS §4.3).
-  async list(entity, { publicOnly = false } = {}) {
-    await wait();
-    const rows = publicOnly ? db[entity].filter(isPublished) : db[entity];
-    return clone(rows);
+  async list(entity, { publicOnly = false, query } = {}) {
+    const { path, auth } = route(entity, publicOnly);
+    return http.get(path, { auth, query: { ...PAGE, ...query } });
+  },
+
+  // Like list() but also returns the X-Total-Count header: { rows, total }.
+  async listWithTotal(entity, { publicOnly = false, query } = {}) {
+    const { path, auth } = route(entity, publicOnly);
+    const { data, total } = await requestWithTotal('GET', path, { auth, query: { ...PAGE, ...query } });
+    return { rows: data, total };
   },
 
   async get(entity, id, { publicOnly = false } = {}) {
-    await wait();
-    const found = db[entity].find((x) => x.id === id);
-    if (!found || (publicOnly && !isPublished(found))) throw new Error('Not found');
-    return clone(found);
+    const { path, auth } = route(entity, publicOnly);
+    return http.get(`${path}/${encodeURIComponent(id)}`, { auth });
   },
-
 
   async create(entity, data) {
-    await wait();
-    const { password: _password, ...rest } = data; // eslint-disable-line no-unused-vars
-    const item = { ...rest, id: newId(entity) };
-    //const item = { ...data, id: newId(entity) };
-    db[entity].unshift(item);
-    log(item.status === 'PUBLISHED' ? 'PUBLISH' : 'CREATE', entity, item.id);
-    return clone(item);
+    return http.post(`/admin${pathOf(entity)}`, data, { auth: true });
   },
 
+  // PATCH. A body of just { status } publishes or unpublishes (the server runs the bilingual rule
+  // and writes a PUBLISH / UNPUBLISH audit row).
   async update(entity, id, data) {
-    await wait();
-    const index = db[entity].findIndex((x) => x.id === id);
-    if (index < 0) throw new Error('Not found');
-    const before = db[entity][index];
-    const after = { ...before, ...data, id };
-    db[entity][index] = after;
-    let action = 'UPDATE';
-    if (before.status !== after.status && after.status === 'PUBLISHED') action = 'PUBLISH';
-    if (before.status !== after.status && after.status === 'DRAFT') action = 'UNPUBLISH';
-    log(action, entity, id);
-    return clone(after);
+    return http.patch(`/admin${pathOf(entity)}/${encodeURIComponent(id)}`, data, { auth: true });
   },
 
   async remove(entity, id) {
-    await wait();
-    db[entity] = db[entity].filter((x) => x.id !== id);
-    log('DELETE', entity, id);
-    return { ok: true };
-  },
-  async resetAdminPassword(id, password) {
-    await wait();
-    if (!password || password.length < 10) throw new Error('passwordTooShort');
-    if (!db.admins.find((a) => a.id === id)) throw new Error('Not found');
-    log('UPDATE', 'admins', id);
-    return { ok: true };
+    return http.delete(`/admin${pathOf(entity)}/${encodeURIComponent(id)}`, { auth: true });
   },
 
   /* ---------- Public form submissions (FR-013, FR-017) ---------- */
 
   async submitAdmissionEnquiry(data) {
-    await wait(500);
-    db.admissionEnquiries.unshift({ ...data, id: newId('admissionEnquiries'), status: 'NEW', createdAt: new Date().toISOString() });
-    return { ok: true };
+    return http.post('/admission-enquiries', data);
   },
 
   async submitContactMessage(data) {
-    await wait(500);
-    db.contactMessages.unshift({ ...data, id: newId('contactMessages'), status: 'NEW', createdAt: new Date().toISOString() });
-    return { ok: true };
+    return http.post('/contact-messages', data);
   },
 
   /* ---------- Site settings (FR-033) ---------- */
 
   async getSettings() {
-    await wait(100);
-    return clone(settings);
+    return http.get('/site-settings');
   },
 
   async updateSettings(data) {
-    await wait();
-    settings = { ...settings, ...data };
-    log('UPDATE', 'settings', '1');
-    db.auditLogs[0].entityType = 'SiteSettings';
-    return clone(settings);
+    return http.put('/admin/site-settings', data, { auth: true });
   },
 
   /* ---------- Gallery: images of published albums only ---------- */
 
   async publicGalleryImages() {
-    await wait();
-    const published = new Set(db.galleryAlbums.filter(isPublished).map((a) => a.id));
-    return clone(db.galleryImages.filter((img) => published.has(img.albumId)));
+    return http.get('/gallery/images', { query: PAGE });
   },
 
-  /* ---------- Auth stub ---------- */
+  /* ---------- Admin users ---------- */
 
+  // Super Admin sets a new temporary password; the person must change it at next sign-in.
+  async resetAdminPassword(id, password) {
+    return http.post(`/admin/admins/${encodeURIComponent(id)}/reset-password`, { password }, { auth: true });
+  },
+
+  /* ---------- Dashboard ---------- */
+
+  // Counts per module the caller may use (plus recentActivity for a Super Admin).
+  async getSummary() {
+    return http.get('/admin/summary', { auth: true });
+  },
+
+  /* ---------- Uploads ---------- */
+
+  // context: photo | cover | gallery-image | logo | attachment | document-pdf. Resolves to { name, url, size }.
+  async upload(context, file) {
+    const form = new FormData();
+    form.append('context', context); // before the file, so the server knows the limits first
+    form.append('file', file);
+    return http.upload('/admin/uploads', form, { auth: true });
+  },
+
+  /* ---------- Auth ---------- */
+
+  // -> { admin, accessToken, expiresIn }. The refresh cookie is set by the server.
   async login(email, password) {
-    await wait(400);
-    const found = db.admins.find((a) => a.email.toLowerCase() === String(email).trim().toLowerCase());
-    // Stub only: accepts any non-empty password for a known demo account.
-    if (!found || !password || !found.active) throw new Error('INVALID_CREDENTIALS');
-    return clone(found);
+    const session = await http.post('/admin/auth/login', { email, password });
+    tokenStore.set(session.accessToken);
+    return session;
   },
+
+  async logout() {
+    try {
+      await http.post('/admin/auth/logout');
+    } catch {
+      /* signing out locally is enough if the server cannot be reached */
+    } finally {
+      tokenStore.set(null);
+    }
+  },
+
+  // Checks the stored access token (refreshing it silently if it expired) and returns the profile.
+  async me() {
+    return http.get('/admin/auth/me', { auth: true });
+  },
+
+  // Silent refresh through the httpOnly cookie -> { admin, accessToken, expiresIn }.
+  async refresh() {
+    return refreshSession();
+  },
+
+  async changePassword(currentPassword, newPassword) {
+    const session = await http.post('/admin/auth/change-password', { currentPassword, newPassword }, { auth: true });
+    tokenStore.set(session.accessToken);
+    return session;
+  },
+};
+
+// Used by FileInput / CrudManager to turn server error codes into short messages.
+export const MESSAGES = {
+  invalid: 'This value is not valid.',
+  duplicate: 'This value is already used.',
+  inUse: 'This item is still used elsewhere, so it cannot be removed.',
+  exceedsTotal: 'This cannot be more than the total number of students.',
+  maxLength: 'This is too long.',
+  passwordTooShort: 'Use at least 10 characters.',
+  invalidType: 'This file type is not allowed.',
+  tooLarge: 'The file is too large.',
+  incorrect: 'Incorrect password.',
+  sameAsCurrent: 'Choose a password different from the current one.',
+};
+// Codes the app already translates (required, email, phone, minLen, maxLen, bothLanguages) are left
+// as they are, so FormField shows its own translated message; the others get the text above.
+export const explain = (code) => MESSAGES[code] || code;
+
+// { 'title.bn': 'bothLanguages' } from any error, or {} (used by every form).
+export const fieldErrorsOf = (err) => {
+  const raw = err instanceof ApiError ? err.fieldErrors : {};
+  return Object.fromEntries(Object.entries(raw).map(([field, code]) => [field, explain(code)]));
 };

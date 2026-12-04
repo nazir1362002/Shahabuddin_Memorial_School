@@ -14,6 +14,11 @@ import Card from '../../components/ui/Card.jsx';
 // Contact details, map and enquiry form (FR-017, FR-018).
 // Fields: name, email, phone, subject, message.
 const EMPTY = { name: '', email: '', phone: '', subject: '', message: '', website: '' };
+// Server field errors (400 details) -> the codes the form already translates; unknown codes read as "required".
+const KNOWN = ['required', 'email', 'phone', 'minLen', 'maxLen'];
+const serverFieldErrors = (err) =>
+  Object.fromEntries(Object.entries(err?.fieldErrors || {}).map(([field, code]) => [field.split('.')[0], KNOWN.includes(code) ? code : 'required']));
+
 const SCHOOL_MAP_URL = 'https://maps.app.goo.gl/r3mXGrMZ57334NRu8';
 
 export default function Contact() {
@@ -41,7 +46,8 @@ export default function Contact() {
       await api.submitContactMessage(sanitizeAll(form.values));
       setSent(true);
       form.reset();
-    } catch {
+    } catch (err) {
+      if (err?.status === 400) form.setErrors(serverFieldErrors(err));
       setSubmitError(true);
     } finally {
       setSubmitting(false);
@@ -103,6 +109,8 @@ export default function Contact() {
               </div>
             ) : (
               <form onSubmit={submit} noValidate>
+                {/* Honeypot: invisible to people, bots fill it and the server then drops the message. */}
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px' }} value={form.values.website} onChange={(e) => form.set('website', e.target.value)} />
                 <FormField label={t('contact.name')} required autoComplete="name" {...form.bind('name')} />
                 <div className="form-row">
                   <FormField label={t('contact.email')} type="email" required autoComplete="email" {...form.bind('email')} />
@@ -112,16 +120,6 @@ export default function Contact() {
                 <FormField label={t('contact.message')} type="textarea" rows={5} required {...form.bind('message')} />
                 {submitError && <p className="field__error" role="alert">{t('state.submitError')}</p>}
                 <Button type="submit" disabled={submitting}>{submitting ? t('common.sending') : t('contact.submit')}</Button>
-                <input
-                  type="text"
-                  name="website"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  aria-hidden="true"
-                  style={{ position: "absolute", left: "-9999px" }}
-                  value={form.values.website}
-                  onChange={(e) => form.set("website", e.target.value)}
-                />
               </form>
             )}
           </Card>
