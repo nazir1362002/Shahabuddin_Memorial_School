@@ -1,0 +1,31 @@
+# Copy to .github/workflows/backup.yml. A weekly pg_dump of the PRODUCTION database, kept as a private
+# workflow artifact for 30 days: an independent copy besides Neon's own point-in-time restore.
+# Needs the secret PRODUCTION_DATABASE_URL (the direct, non-pooler Neon URL). The repository MUST be
+# private: the dump contains enquiries (names and phone numbers) and admin e-mail addresses.
+name: Weekly database backup
+
+on:
+  schedule:
+    - cron: "30 20 * * 5" # Friday 20:30 UTC = Saturday 02:30 in Bangladesh
+  workflow_dispatch:
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install a PostgreSQL client that matches Neon (16)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client-16
+      - name: Dump
+        env:
+          DATABASE_URL: ${{ secrets.PRODUCTION_DATABASE_URL }}
+          PG_BIN: /usr/lib/postgresql/16/bin
+        run: bash server/scripts/backup.sh ./backups
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smsc-database-backup
+          path: backups/*.dump
+          retention-days: 30
+          if-no-files-found: error

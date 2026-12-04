@@ -1,0 +1,7 @@
+[
+  { "id": "general", "name": { "en": "General", "bn": "সাধারণ" } },
+  { "id": "exam", "name": { "en": "Examination", "bn": "পরীক্ষা" } },
+  { "id": "admission", "name": { "en": "Admission", "bn": "ভর্তি" } },
+  { "id": "holiday", "name": { "en": "Holiday", "bn": "ছুটি" } },
+  { "id": "event", "name": { "en": "Event", "bn": "অনুষ্ঠান" } }
+]

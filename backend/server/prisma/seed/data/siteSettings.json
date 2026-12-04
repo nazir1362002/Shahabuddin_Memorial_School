@@ -1,0 +1,26 @@
+{
+  "schoolName": {
+    "en": "Shahabuddin Memorial School and College",
+    "bn": "শাহাবুদ্দিন মেমোরিয়াল স্কুল এন্ড কলেজ"
+  },
+  "tagline": {
+    "en": "Learn. Innovate. Lead (EIIN: 139822)",
+    "bn": "শেখো। গড়ো। নেতৃত্ব দাও।  (EIIN: ১৩৯৮২২)"
+  },
+  "logo": "/assets/school_logo.jpg",
+  "address": {
+    "en": "Beltia, Modhupur Road, Jamalpur Sadar, Jamalpur - 2000, Bangladesh",
+    "bn": "বেলটিয়া, মধুপুর রোড, জামালপুর সদর, জামালপুর - ২০০০, বাংলাদেশ"
+  },
+  "phone": "01919-047760",
+  "email": "info@smscjp.com",
+  "officeHours": {
+    "en": "Saturday–Thursday, 9:00 AM–4:00 PM",
+    "bn": "শনিবার–বৃহস্পতিবার, সকাল ৯:০০টা–বিকাল ৪:০০টা"
+  },
+  "mapEmbedUrl": "https://www.google.com/maps?q=24.89072,89.94762&z=17&output=embed",
+  "social": {
+    "facebook": "https://facebook.com/",
+    "youtube": "https://youtube.com/"
+  }
+}

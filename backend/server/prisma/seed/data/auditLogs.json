@@ -1,0 +1,10 @@
+[
+  { "id": "log-01", "action": "PUBLISH", "entityType": "Notice", "entityId": "n-001", "admin": "Content Admin A", "timestamp": "2026-11-10T08:15:00.000Z" },
+  { "id": "log-02", "action": "UPDATE", "entityType": "Teacher", "entityId": "t-003", "admin": "Super Admin (Demo)", "timestamp": "2026-11-09T12:40:00.000Z" },
+  { "id": "log-03", "action": "CREATE", "entityType": "News", "entityId": "nw-005", "admin": "Content Admin B", "timestamp": "2026-11-09T10:05:00.000Z" },
+  { "id": "log-04", "action": "UPLOAD", "entityType": "Document", "entityId": "d-001", "admin": "Content Admin A", "timestamp": "2026-11-08T15:22:00.000Z" },
+  { "id": "log-05", "action": "UNPUBLISH", "entityType": "Notice", "entityId": "n-009", "admin": "Super Admin (Demo)", "timestamp": "2026-11-07T09:00:00.000Z" },
+  { "id": "log-06", "action": "UPDATE", "entityType": "SiteSettings", "entityId": "1", "admin": "Super Admin (Demo)", "timestamp": "2026-11-05T17:30:00.000Z" },
+  { "id": "log-07", "action": "DELETE", "entityType": "GalleryImage", "entityId": "gi-99", "admin": "Content Admin B", "timestamp": "2026-11-04T11:11:00.000Z" },
+  { "id": "log-08", "action": "CREATE", "entityType": "Admin", "entityId": "a-3", "admin": "Super Admin (Demo)", "timestamp": "2026-11-01T08:00:00.000Z" }
+]

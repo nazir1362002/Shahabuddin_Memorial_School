@@ -1,0 +1,6 @@
+[
+  { "id": "a-1", "name": "Super Admin (Demo)", "email": "super@sms.edu.bd", "role": "SUPER_ADMIN", "modules": ["*"], "active": true },
+  { "id": "a-2", "name": "Content Admin A", "email": "content.a@sms.edu.bd", "role": "CONTENT_ADMIN", "modules": ["notices", "news", "gallery", "downloads", "results", "enquiries"], "active": true },
+  { "id": "a-3", "name": "Content Admin B", "email": "content.b@sms.edu.bd", "role": "CONTENT_ADMIN", "modules": ["news", "gallery", "teachers"], "active": true },
+  { "id": "a-4", "name": "Office Admin", "email": "office@sms.edu.bd", "role": "CONTENT_ADMIN", "modules": ["enquiries", "notices"], "active": false }
+]

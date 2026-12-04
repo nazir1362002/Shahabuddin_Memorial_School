@@ -1,0 +1,74 @@
+[
+    {
+        "id": "ach-01",
+        "title": {
+            "en": "Total Students",
+            "bn": "মোট শিক্ষার্থী"
+        },
+        "value": 2500,
+        "suffix": "+",
+        "icon": "users",
+        "sortOrder": 1,
+        "status": "PUBLISHED"
+    },
+    {
+        "id": "ach-02",
+        "title": {
+            "en": "Overall Pass Rate",
+            "bn": "সামগ্রিক পাসের হার"
+        },
+        "value": 98,
+        "suffix": "%",
+        "icon": "check-circle",
+        "sortOrder": 2,
+        "status": "PUBLISHED"
+    },
+    {
+        "id": "ach-03",
+        "title": {
+            "en": "Successful Graduates",
+            "bn": "সফল প্রাক্তন শিক্ষার্থী"
+        },
+        "value": 5000,
+        "suffix": "+",
+        "icon": "graduation-cap",
+        "sortOrder": 3,
+        "status": "PUBLISHED"
+    },
+    {
+        "id": "ach-04",
+        "title": {
+            "en": "Awards & Achievements",
+            "bn": "পুরস্কার ও অর্জন"
+        },
+        "value": 120,
+        "suffix": "+",
+        "icon": "trophy",
+        "sortOrder": 4,
+        "status": "PUBLISHED"
+    },
+    {
+        "id": "ach-05",
+        "title": {
+            "en": "Qualified Teachers",
+            "bn": "দক্ষ শিক্ষক"
+        },
+        "value": 35,
+        "suffix": "+",
+        "icon": "user-round",
+        "sortOrder": 5,
+        "status": "PUBLISHED"
+    },
+    {
+        "id": "ach-06",
+        "title": {
+            "en": "Student Success Rate",
+            "bn": "শিক্ষার্থী সাফল্যের হার"
+        },
+        "value": 95,
+        "suffix": "%",
+        "icon": "award",
+        "sortOrder": 6,
+        "status": "PUBLISHED"
+    }
+]

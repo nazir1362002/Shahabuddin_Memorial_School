@@ -1,0 +1,40 @@
+# Render Blueprint: ONE web service that serves the website (the Vite build) and /api.
+# Put this file at the ROOT of your repository (next to the frontend package.json and server/).
+# Render -> New -> Blueprint -> pick the repo. Values marked sync:false are asked for once in the dashboard.
+services:
+  - type: web
+    name: smsc
+    runtime: node
+    region: singapore # closest Render region to Bangladesh
+    plan: free # fine for a trial; it sleeps when idle, so use "starter" for the live site (see server/docs/DEPLOY.md)
+    autoDeploy: true
+    healthCheckPath: /api/health
+    # 1) build the website into ./dist  2) build the API. --include=dev because the build needs the dev tools.
+    buildCommand: npm ci --include=dev && npm run build && cd server && npm ci --include=dev && npm run build
+    # prisma migrate deploy runs first (additive migrations only), then the API starts.
+    startCommand: cd server && npm run start:migrate
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_DIST_DIR
+        value: ../dist
+      - key: STORAGE_DRIVER
+        value: cloudinary
+      - key: ACCESS_TOKEN_TTL
+        value: 30m
+      - key: REFRESH_TOKEN_TTL
+        value: 7d
+      - key: RATE_LIMIT_FORMS_PER_HOUR
+        value: "20"
+      - key: LOG_LEVEL
+        value: info
+      - key: DATABASE_URL # Neon DIRECT host (no -pooler), ?sslmode=require&connect_timeout=15
+        sync: false
+      - key: CLOUDINARY_URL # cloudinary://API_KEY:API_SECRET@CLOUD_NAME
+        sync: false
+      - key: JWT_ACCESS_SECRET # 64 random bytes, see DEPLOY.md
+        sync: false
+      - key: JWT_REFRESH_SECRET # a DIFFERENT 64 random bytes
+        sync: false

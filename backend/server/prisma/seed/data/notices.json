@@ -1,0 +1,92 @@
+[
+  {
+    "id": "n-001",
+    "title": { "en": "Annual Examination Routine Published", "bn": "বার্ষিক পরীক্ষার রুটিন প্রকাশ" },
+    "body": { "en": "The annual examination routine for Classes 1–10 is now available. Students must collect admit cards from the school office.\n\nThis is placeholder text pending official content.", "bn": "প্রথম থেকে দশম শ্রেণির বার্ষিক পরীক্ষার রুটিন প্রকাশ করা হয়েছে। শিক্ষার্থীদের অফিস থেকে প্রবেশপত্র সংগ্রহ করতে হবে।\n\nএটি নমুনা লেখা, চূড়ান্ত তথ্য বিদ্যালয় কর্তৃপক্ষ দেবে।" },
+    "categoryId": "exam",
+    "date": "2026-11-10",
+    "status": "PUBLISHED",
+    "attachment": { "name": "annual-exam-routine.pdf", "url": "/assets/sample.pdf", "size": 182000 }
+  },
+  {
+    "id": "n-002",
+    "title": { "en": "Admission Notice for Session 2027", "bn": "২০২৭ শিক্ষাবর্ষের ভর্তি বিজ্ঞপ্তি" },
+    "body": { "en": "Admission enquiries for the 2027 session are open for Classes 1–9. Submit the online enquiry form and the office will contact you.\n\nPlaceholder text.", "bn": "২০২৭ শিক্ষাবর্ষে প্রথম থেকে নবম শ্রেণিতে ভর্তির আগ্রহ জানানো যাবে। অনলাইন ফরম পূরণ করলে অফিস যোগাযোগ করবে।\n\nনমুনা লেখা।" },
+    "categoryId": "admission",
+    "date": "2026-11-08",
+    "status": "PUBLISHED",
+    "attachment": { "name": "admission-notice-2027.pdf", "url": "/assets/sample.pdf", "size": 144000 }
+  },
+  {
+    "id": "n-003",
+    "title": { "en": "Winter Vacation Notice", "bn": "শীতকালীন ছুটির বিজ্ঞপ্তি" },
+    "body": { "en": "The school will remain closed for the winter vacation as per the academic calendar.\n\nPlaceholder text.", "bn": "একাডেমিক ক্যালেন্ডার অনুযায়ী শীতকালীন ছুটিতে বিদ্যালয় বন্ধ থাকবে।\n\nনমুনা লেখা।" },
+    "categoryId": "holiday",
+    "date": "2026-11-05",
+    "status": "PUBLISHED",
+    "attachment": null
+  },
+  {
+    "id": "n-004",
+    "title": { "en": "Victory Day Programme", "bn": "বিজয় দিবসের অনুষ্ঠান" },
+    "body": { "en": "A cultural programme and parade will be held on Victory Day. All students must attend in full uniform.\n\nPlaceholder text.", "bn": "বিজয় দিবসে সাংস্কৃতিক অনুষ্ঠান ও কুচকাওয়াজ অনুষ্ঠিত হবে। সকল শিক্ষার্থীকে পূর্ণ ইউনিফর্মে উপস্থিত থাকতে হবে।\n\nনমুনা লেখা।" },
+    "categoryId": "event",
+    "date": "2026-11-03",
+    "status": "PUBLISHED",
+    "attachment": null
+  },
+  {
+    "id": "n-005",
+    "title": { "en": "Guardian Meeting", "bn": "অভিভাবক সমাবেশ" },
+    "body": { "en": "Guardians of Classes 6–10 are requested to attend the meeting to discuss student progress.\n\nPlaceholder text.", "bn": "ষষ্ঠ থেকে দশম শ্রেণির অভিভাবকদের শিক্ষার্থীর অগ্রগতি নিয়ে আলোচনার জন্য সমাবেশে আমন্ত্রণ জানানো হচ্ছে।\n\nনমুনা লেখা।" },
+    "categoryId": "general",
+    "date": "2026-10-28",
+    "status": "PUBLISHED",
+    "attachment": null
+  },
+  {
+    "id": "n-006",
+    "title": { "en": "Scholarship Examination Result", "bn": "বৃত্তি পরীক্ষার ফলাফল" },
+    "body": { "en": "The scholarship examination result has been published. See the Results page for the document.\n\nPlaceholder text.", "bn": "বৃত্তি পরীক্ষার ফলাফল প্রকাশিত হয়েছে। ডকুমেন্টের জন্য ফলাফল পাতা দেখুন।\n\nনমুনা লেখা।" },
+    "categoryId": "exam",
+    "date": "2026-10-20",
+    "status": "PUBLISHED",
+    "attachment": { "name": "scholarship-result.pdf", "url": "/assets/sample.pdf", "size": 96000 }
+  },
+  {
+    "id": "n-007",
+    "title": { "en": "Sports Day Schedule", "bn": "ক্রীড়া দিবসের সময়সূচি" },
+    "body": { "en": "The annual sports day schedule for all classes is attached.\n\nPlaceholder text.", "bn": "সকল শ্রেণির বার্ষিক ক্রীড়া দিবসের সময়সূচি সংযুক্ত করা হলো।\n\nনমুনা লেখা।" },
+    "categoryId": "event",
+    "date": "2026-10-12",
+    "status": "PUBLISHED",
+    "attachment": { "name": "sports-day-schedule.pdf", "url": "/assets/sample.pdf", "size": 120000 }
+  },
+  {
+    "id": "n-008",
+    "title": { "en": "Textbook Distribution", "bn": "পাঠ্যপুস্তক বিতরণ" },
+    "body": { "en": "Free textbooks will be distributed on the first working day of the new session.\n\nPlaceholder text.", "bn": "নতুন শিক্ষাবর্ষের প্রথম কার্যদিবসে বিনামূল্যে পাঠ্যপুস্তক বিতরণ করা হবে।\n\nনমুনা লেখা।" },
+    "categoryId": "general",
+    "date": "2026-10-02",
+    "status": "PUBLISHED",
+    "attachment": null
+  },
+  {
+    "id": "n-009",
+    "title": { "en": "Study Tour Plan (Draft)", "bn": "শিক্ষা সফরের পরিকল্পনা (খসড়া)" },
+    "body": { "en": "Draft only – waiting for management approval.", "bn": "শুধু খসড়া – ব্যবস্থাপনা কমিটির অনুমোদনের অপেক্ষায়।" },
+    "categoryId": "event",
+    "date": "2026-11-11",
+    "status": "DRAFT",
+    "attachment": null
+  },
+  {
+    "id": "n-010",
+    "title": { "en": "New Uniform Guidelines (Draft)", "bn": "নতুন ইউনিফর্ম নির্দেশিকা (খসড়া)" },
+    "body": { "en": "Draft only.", "bn": "শুধু খসড়া।" },
+    "categoryId": "general",
+    "date": "2026-11-11",
+    "status": "DRAFT",
+    "attachment": null
+  }
+]

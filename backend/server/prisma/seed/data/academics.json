@@ -1,0 +1,310 @@
+{
+  "academicSections": [
+    {
+      "id": "primary",
+      "name": {
+        "en": "Primary Section",
+        "bn": "প্রাথমিক শাখা"
+      },
+      "description": {
+        "en": "Classes 1–5. Foundation in language, numeracy and basic science through activity-based learning. Placeholder text.",
+        "bn": "প্রথম থেকে পঞ্চম শ্রেণি। কাজভিত্তিক শিখনের মাধ্যমে ভাষা, গণিত ও প্রাথমিক বিজ্ঞানের ভিত্তি। নমুনা লেখা।"
+      },
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "secondary",
+      "name": {
+        "en": "Secondary Section",
+        "bn": "মাধ্যমিক শাখা"
+      },
+      "description": {
+        "en": "Classes 6–10. Subject-based study preparing students for the SSC examination. Placeholder text.",
+        "bn": "ষষ্ঠ থেকে দশম শ্রেণি। এসএসসি পরীক্ষার প্রস্তুতিতে বিষয়ভিত্তিক পাঠদান। নমুনা লেখা।"
+      },
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "co-curricular",
+      "name": {
+        "en": "Co-curricular Activities (Draft)",
+        "bn": "সহশিক্ষা কার্যক্রম (খসড়া)"
+      },
+      "description": {
+        "en": "Draft section: clubs and activities. Not yet public.",
+        "bn": "খসড়া শাখা: ক্লাব ও কার্যক্রম। এখনো প্রকাশিত নয়।"
+      },
+      "status": "DRAFT"
+    }
+  ],
+  "classes": [
+    {
+      "id": "class-1",
+      "name": {
+        "en": "Class 1",
+        "bn": "প্রথম শ্রেণি"
+      },
+      "sectionId": "primary",
+      "order": 1
+    },
+    {
+      "id": "class-2",
+      "name": {
+        "en": "Class 2",
+        "bn": "দ্বিতীয় শ্রেণি"
+      },
+      "sectionId": "primary",
+      "order": 2
+    },
+    {
+      "id": "class-3",
+      "name": {
+        "en": "Class 3",
+        "bn": "তৃতীয় শ্রেণি"
+      },
+      "sectionId": "primary",
+      "order": 3
+    },
+    {
+      "id": "class-4",
+      "name": {
+        "en": "Class 4",
+        "bn": "চতুর্থ শ্রেণি"
+      },
+      "sectionId": "primary",
+      "order": 4
+    },
+    {
+      "id": "class-5",
+      "name": {
+        "en": "Class 5",
+        "bn": "পঞ্চম শ্রেণি"
+      },
+      "sectionId": "primary",
+      "order": 5
+    },
+    {
+      "id": "class-6",
+      "name": {
+        "en": "Class 6",
+        "bn": "ষষ্ঠ শ্রেণি"
+      },
+      "sectionId": "secondary",
+      "order": 6
+    },
+    {
+      "id": "class-7",
+      "name": {
+        "en": "Class 7",
+        "bn": "সপ্তম শ্রেণি"
+      },
+      "sectionId": "secondary",
+      "order": 7
+    },
+    {
+      "id": "class-8",
+      "name": {
+        "en": "Class 8",
+        "bn": "অষ্টম শ্রেণি"
+      },
+      "sectionId": "secondary",
+      "order": 8
+    },
+    {
+      "id": "class-9",
+      "name": {
+        "en": "Class 9",
+        "bn": "নবম শ্রেণি"
+      },
+      "sectionId": "secondary",
+      "order": 9
+    },
+    {
+      "id": "class-10",
+      "name": {
+        "en": "Class 10",
+        "bn": "দশম শ্রেণি"
+      },
+      "sectionId": "secondary",
+      "order": 10
+    }
+  ],
+  "subjects": [
+    {
+      "id": "s-01",
+      "name": {
+        "en": "Bangla",
+        "bn": "বাংলা"
+      },
+      "sectionId": "primary"
+    },
+    {
+      "id": "s-02",
+      "name": {
+        "en": "English",
+        "bn": "ইংরেজি"
+      },
+      "sectionId": "primary"
+    },
+    {
+      "id": "s-03",
+      "name": {
+        "en": "Mathematics",
+        "bn": "গণিত"
+      },
+      "sectionId": "primary"
+    },
+    {
+      "id": "s-04",
+      "name": {
+        "en": "Science",
+        "bn": "বিজ্ঞান"
+      },
+      "sectionId": "primary"
+    },
+    {
+      "id": "s-05",
+      "name": {
+        "en": "Bangladesh & Global Studies",
+        "bn": "বাংলাদেশ ও বিশ্বপরিচয়"
+      },
+      "sectionId": "primary"
+    },
+    {
+      "id": "s-06",
+      "name": {
+        "en": "Religion & Moral Education",
+        "bn": "ধর্ম ও নৈতিক শিক্ষা"
+      },
+      "sectionId": "primary"
+    },
+    {
+      "id": "s-07",
+      "name": {
+        "en": "Bangla",
+        "bn": "বাংলা"
+      },
+      "sectionId": "secondary"
+    },
+    {
+      "id": "s-08",
+      "name": {
+        "en": "English",
+        "bn": "ইংরেজি"
+      },
+      "sectionId": "secondary"
+    },
+    {
+      "id": "s-09",
+      "name": {
+        "en": "Mathematics",
+        "bn": "গণিত"
+      },
+      "sectionId": "secondary"
+    },
+    {
+      "id": "s-10",
+      "name": {
+        "en": "General Science",
+        "bn": "সাধারণ বিজ্ঞান"
+      },
+      "sectionId": "secondary"
+    },
+    {
+      "id": "s-11",
+      "name": {
+        "en": "Social Science",
+        "bn": "সমাজবিজ্ঞান"
+      },
+      "sectionId": "secondary"
+    },
+    {
+      "id": "s-12",
+      "name": {
+        "en": "ICT",
+        "bn": "তথ্য ও যোগাযোগ প্রযুক্তি"
+      },
+      "sectionId": "secondary"
+    }
+  ],
+  "clubs": [
+    {
+      "id": "club-01",
+      "name": {
+        "en": "Sports Club",
+        "bn": "ক্রীড়া ক্লাব"
+      },
+      "description": {
+        "en": "Encouraging physical fitness, teamwork, discipline, and sportsmanship through various indoor and outdoor games.",
+        "bn": "বিভিন্ন ইনডোর ও আউটডোর খেলাধুলার মাধ্যমে শারীরিক সুস্থতা, দলগত কাজ ও শৃঙ্খলা গড়ে তোলা।"
+      },
+      "category": "Sports",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "club-02",
+      "name": {
+        "en": "Science Club",
+        "bn": "বিজ্ঞান ক্লাব"
+      },
+      "description": {
+        "en": "Developing scientific curiosity through experiments, science fairs, innovation, and practical projects.",
+        "bn": "পরীক্ষা-নিরীক্ষা, বিজ্ঞান মেলা ও উদ্ভাবনী প্রকল্পের মাধ্যমে বৈজ্ঞানিক কৌতূহল তৈরি করা।"
+      },
+      "category": "Science & Technology",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "club-03",
+      "name": {
+        "en": "Cultural Club",
+        "bn": "সাংস্কৃতিক ক্লাব"
+      },
+      "description": {
+        "en": "Promoting creativity through music, dance, drama, art, and cultural celebrations.",
+        "bn": "সংগীত, নৃত্য, নাটক, চিত্রকলা ও সাংস্কৃতিক অনুষ্ঠানের মাধ্যমে সৃজনশীলতা বিকাশ।"
+      },
+      "category": "Culture",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "club-04",
+      "name": {
+        "en": "Debate Club",
+        "bn": "বিতর্ক ক্লাব"
+      },
+      "description": {
+        "en": "Building communication, public speaking, critical thinking, and confidence through debate sessions.",
+        "bn": "বিতর্কের মাধ্যমে যোগাযোগ দক্ষতা, জনসমক্ষে কথা বলা ও বিশ্লেষণী চিন্তাভাবনার বিকাশ।"
+      },
+      "category": "Communication",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "club-05",
+      "name": {
+        "en": "Environment Club",
+        "bn": "পরিবেশ ক্লাব"
+      },
+      "description": {
+        "en": "Creating environmental awareness through tree planting, cleanliness campaigns, and sustainability activities.",
+        "bn": "বৃক্ষরোপণ, পরিচ্ছন্নতা অভিযান ও পরিবেশবান্ধব কার্যক্রমের মাধ্যমে সচেতনতা তৈরি।"
+      },
+      "category": "Environment",
+      "status": "PUBLISHED"
+    },
+    {
+      "id": "club-06",
+      "name": {
+        "en": "Reading Club",
+        "bn": "পাঠচক্র"
+      },
+      "description": {
+        "en": "Developing reading habits, vocabulary, knowledge, and imagination through books and group discussions.",
+        "bn": "বই পড়া ও দলীয় আলোচনার মাধ্যমে পাঠাভ্যাস, শব্দভান্ডার ও জ্ঞান বৃদ্ধি।"
+      },
+      "category": "Literature",
+      "status": "PUBLISHED"
+    }
+  ]
+}
