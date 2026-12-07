@@ -1,4 +1,5 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
+import { Eye, EyeOff } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nContext.jsx';
 
 /**
@@ -13,6 +14,7 @@ export default function FormField({
   const id = useId();
   const hintId = `${id}-hint`;
   const errId = `${id}-err`;
+  const [showPassword, setShowPassword] = useState(false);
   const message = error ? (t(`validation.${error}`) === `validation.${error}` ? error : t(`validation.${error}`)) : null;
   const common = {
     id,
@@ -38,6 +40,21 @@ export default function FormField({
           </option>
         ))}
       </select>
+    );
+  else if (type === 'password')
+    control = (
+      <div className="field__password">
+        <input type={showPassword ? 'text' : 'password'} placeholder={placeholder} {...common} />
+        <button
+          type="button"
+          className="field__eye"
+          onClick={() => setShowPassword((s) => !s)}
+          aria-label={showPassword ? 'Hide password' : 'Show password'}
+          aria-pressed={showPassword}
+        >
+          {showPassword ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+        </button>
+      </div>
     );
   else control = <input type={type} placeholder={placeholder} {...common} />;
 
